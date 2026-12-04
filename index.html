@@ -6,151 +6,227 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rick120292.github.io/portfolio/">
 <meta property="og:title" content="Ricardo Gottardo Portfolio">
-<meta property="og:description" content="Growth Marketing Manager. Cases and results from Relay Commerce, MVR Digital and GH Branding.">
+<meta property="og:description" content="Growth marketer who builds new acquisition engines and runs marketing with AI agents. Cases from Relay Commerce, MVR Digital and GH Branding.">
 <meta property="og:image" content="https://rick120292.github.io/portfolio/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta name="twitter:card" content="summary_large_image">
 <title>Ricardo Gottardo Portfolio</title>
-<meta name="description" content="Ricardo Gottardo, Growth Marketing Manager. Cases from Relay Commerce, MVR Digital and GH Branding.">
+<meta name="description" content="Ricardo Gottardo, growth marketer: new acquisition engines, measurement and AI-run marketing operations. Cases from Relay Commerce, MVR Digital and GH Branding.">
 <style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: navy masthead with a results band and one tab per job; each case is a two-column row, the result figure on the left and the story on the right */
+/* Design v2 — identity from metricmind.com.br: navy #141D2E, cream #F8F6F2, gold #DDAB2C,
+   Poppins 700 headings, Inter body, 16px card radius, pill buttons.
+   One grid for everything: --fig (left column) + --gap, same on intro, cases, "also", tools, background, "how I work". */
 :root{
-  --bg:#F5F4EF; --surface:#FFFFFF; --fg:#141D2E; --muted:#58627B; --line:#DCDCE2;
-  --gold:#A87A12; --gold-soft:#F5E8C6; --up:#1E7A4A;
-  --mast:#141D2E; --mast-2:#1B2740; --mast-fg:#F3F1EA; --mast-muted:#A9B1C4; --mast-gold:#DDAB2C; --mast-line:#2B3757;
+  --bg:#F8F6F2; --surface:#FFFFFF; --fg:#141D2E; --muted:#4A5469; --line:#E0DCD1;
+  --gold:#DDAB2C; --gold-text:#83600E; --gold-soft:#F7ECCF; --up:#17693F;
+  --mast:#141D2E; --mast-2:#182339; --mast-fg:#F8F6F2; --mast-muted:#B4BCCB; --mast-gold:#DDAB2C; --mast-line:#2D3953;
   --todo:#FFF1B8; --todo-fg:#5A4300;
   --f-display:"Poppins","Segoe UI",system-ui,sans-serif;
   --f-body:"Inter","Segoe UI",system-ui,sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --gutter:clamp(16px,4vw,32px);
+  --fig:15rem; --gap:3rem; --col-gap:2.5rem;
+  --radius:16px;
+  --label:0.8125rem;   /* 13px: uppercase labels */
+  --small:0.875rem;    /* 14px: dates, sources, captions */
+  --tabbar-h:84px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0E1522; --surface:#152038; --fg:#ECEAE3; --muted:#A3ABBF; --line:#25314C;
-  --gold:#DDAB2C; --gold-soft:#2C2918; --up:#5FCB8F;
-  --mast:#0A0F1A; --mast-2:#121B2E; --mast-line:#24304C; --todo:#4A3D08; --todo-fg:#FFE58A; color-scheme:dark}}
+  --bg:#141D2E; --surface:#182339; --fg:#F8F6F2; --muted:#AEB6C6; --line:#2D3953;
+  --gold:#DDAB2C; --gold-text:#E7BC4E; --gold-soft:#2A2B26; --up:#62CF94;
+  --mast:#0F1626; --mast-2:#141D2E; --mast-line:#2D3953; --todo:#4A3D08; --todo-fg:#FFE58A; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0E1522; --surface:#152038; --fg:#ECEAE3; --muted:#A3ABBF; --line:#25314C;
-  --gold:#DDAB2C; --gold-soft:#2C2918; --up:#5FCB8F;
-  --mast:#0A0F1A; --mast-2:#121B2E; --mast-line:#24304C; --todo:#4A3D08; --todo-fg:#FFE58A; color-scheme:dark}
+  --bg:#141D2E; --surface:#182339; --fg:#F8F6F2; --muted:#AEB6C6; --line:#2D3953;
+  --gold:#DDAB2C; --gold-text:#E7BC4E; --gold-soft:#2A2B26; --up:#62CF94;
+  --mast:#0F1626; --mast-2:#141D2E; --mast-line:#2D3953; --todo:#4A3D08; --todo-fg:#FFE58A; color-scheme:dark}
 
-body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6}
-.wrap{max-width:1000px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--tabbar-h) + 16px)}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
 html[data-lang="en"] [lang="pt"]{display:none!important}
 html[data-lang="pt"] [lang="en"]{display:none!important}
-a{color:inherit}
+a{color:inherit;text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+b{font-weight:600}
 
-/* masthead */
+/* shared label style (replaces the old 0.72–0.78rem mono labels) */
+.mark,.sec-label,.fig .co,.also .co,.toolsrow .co{font-family:var(--f-body);font-size:var(--label);font-weight:600;letter-spacing:.08em;text-transform:uppercase;line-height:1.4}
+
+/* ---------- masthead ---------- */
 .mast{background:var(--mast);color:var(--mast-fg);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 1.25rem)}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:3.25rem}
-.mark{font-family:var(--f-mono);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mast-muted)}
-.lang{display:flex;border:1px solid var(--mast-line);border-radius:999px;overflow:hidden}
-.lang button{background:transparent;color:var(--mast-muted);border:0;padding:.38rem .85rem;font:600 .78rem var(--f-body);letter-spacing:.06em;cursor:pointer}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:clamp(2.5rem,6vw,4rem)}
+.mark{color:var(--mast-muted)}
+.lang{display:flex;gap:2px;padding:3px;border:1px solid var(--mast-line);border-radius:999px;background:var(--mast-2)}
+.lang button{background:transparent;color:var(--mast-muted);border:0;border-radius:999px;min-height:34px;min-width:46px;padding:0 .9rem;font:600 var(--small)/1 var(--f-body);letter-spacing:.04em;cursor:pointer}
+.lang button:hover{color:var(--mast-fg)}
 .lang button[aria-pressed="true"]{background:var(--mast-gold);color:#141D2E}
-.lang button:focus-visible{outline:2px solid var(--mast-gold);outline-offset:2px}
-.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:.2rem;padding-bottom:2.5rem}
-h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2.4rem,7vw,4.2rem);line-height:1.02;margin:0 0 .5rem;letter-spacing:-.02em}
-.role{font-family:var(--f-display);font-weight:500;color:var(--mast-gold);font-size:1.1rem;margin:0 0 1.4rem}
-.lede{font-size:clamp(1.12rem,2.2vw,1.32rem);line-height:1.5;max-width:58ch;margin:0 0 1rem;text-wrap:pretty}
-.sub{color:var(--mast-muted);max-width:62ch;margin:0 0 1.5rem}
-.contact{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;font-size:.95rem}
-.contact a{color:var(--mast-fg);text-decoration-color:var(--mast-gold);text-underline-offset:3px}
+.lang button:focus-visible{outline-color:var(--mast-gold)}
+.hero{max-width:820px;padding-bottom:clamp(2.5rem,5vw,3.5rem)}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2.6rem,1.6rem + 4.2vw,4.25rem);line-height:1.04;margin:0 0 .75rem;letter-spacing:-.025em}
+.role{font-family:var(--f-display);font-weight:500;color:var(--mast-gold);font-size:clamp(1.02rem,.95rem + .4vw,1.15rem);line-height:1.45;margin:0 0 1.5rem;text-wrap:balance}
+.lede{font-size:clamp(1.15rem,1.05rem + .5vw,1.35rem);line-height:1.55;max-width:60ch;margin:0 0 1rem;text-wrap:pretty}
+.sub{color:var(--mast-muted);font-size:1.0625rem;max-width:64ch;margin:0 0 2rem;text-wrap:pretty}
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem;font-size:1rem;color:var(--mast-muted)}
+.contact a{display:inline-flex;align-items:center;min-height:44px;padding:0 1.5rem;border-radius:999px;background:var(--mast-gold);color:#141D2E;font-weight:600;text-decoration:none;transition:filter .15s}
+.contact a:hover{filter:brightness(1.08)}
+.contact a:focus-visible{outline-color:var(--mast-fg)}
+.contact .email{color:var(--mast-fg)}
 
+/* results band: 3 equal columns, same column gap as "What I do" so the two line up */
 .band{background:var(--mast-2);border-top:1px solid var(--mast-line)}
-.results{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
-.res{padding:1.6rem 1.2rem 1.5rem 0;border-right:1px solid var(--mast-line);min-width:0}
-.res + .res{padding-left:1.2rem}
-.res:last-child{border-right:0}
-.res .v{font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,4.4vw,2.9rem);line-height:1;color:var(--mast-gold);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.res .l{display:block;color:var(--mast-fg);font-weight:500;font-size:.95rem;margin-top:.55rem;line-height:1.35}
-.res .p{display:block;color:var(--mast-muted);font-family:var(--f-mono);font-size:.72rem;margin-top:.35rem;letter-spacing:.02em}
+.results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--col-gap);padding-block:.5rem 2rem}
+.res{min-width:0;padding-top:1.5rem;margin-top:1.5rem;border-top:2px solid var(--mast-line)}
+.res .v{display:block;font-family:var(--f-display);font-weight:700;font-size:clamp(1.85rem,1.2rem + 2.4vw,2.75rem);line-height:1;color:var(--mast-gold);font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
+.res .l{display:block;color:var(--mast-fg);font-weight:500;font-size:1rem;margin-top:.65rem;line-height:1.4}
+.res .p{display:block;color:var(--mast-muted);font-size:var(--small);margin-top:.35rem;line-height:1.4}
 
-/* job tabs */
-.tabbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+/* ---------- strips ---------- */
+.strip{border-bottom:1px solid var(--line);padding-block:clamp(2.5rem,5vw,3.5rem)}
+.sec-label{color:var(--gold-text);margin:0 0 1.5rem}
+.strip .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--col-gap);row-gap:2rem}
+.strip .grid3 > div{min-width:0;padding-top:1.25rem;border-top:2px solid var(--gold);display:flex;flex-direction:column}
+.strip h3{font-family:var(--f-display);font-weight:600;font-size:1.2rem;line-height:1.3;margin:0 0 .6rem;text-wrap:balance}
+.strip p{margin:0;font-size:1rem;line-height:1.6;color:var(--fg)}
+.strip .proof{display:block;margin-top:auto;padding-top:1rem;font-weight:600;font-size:var(--small);color:var(--gold-text)}
+.how{list-style:none;margin:0;padding:0;display:grid}
+.how li{display:grid;grid-template-columns:var(--fig) minmax(0,1fr);column-gap:var(--gap);padding-block:1.1rem;border-top:1px solid var(--line);font-size:1rem}
+.how li:first-child{border-top:0;padding-top:0}
+.how li:last-child{padding-bottom:0}
+.how b{font-family:var(--f-display);font-weight:600;font-size:1.05rem;line-height:1.4}
+.how li > span{max-width:68ch}
+
+/* ---------- tab bar ---------- */
+.tabbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-.tabs{display:flex;gap:.25rem;overflow-x:auto;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:0 0 auto;background:transparent;border:0;border-bottom:3px solid transparent;padding:1rem .9rem .8rem;cursor:pointer;text-align:left;color:var(--muted);font:inherit}
-.tab .t{display:block;font-family:var(--f-display);font-weight:600;font-size:1rem;color:inherit;line-height:1.2}
-.tab .d{display:block;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.04em;margin-top:.2rem}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--col-gap)}
+.tab{min-width:0;background:transparent;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:1rem 0 .85rem;cursor:pointer;text-align:left;color:var(--muted);font:inherit;transition:color .15s,border-color .15s}
+.tab .t{display:block;font-family:var(--f-display);font-weight:600;font-size:1.0625rem;color:inherit;line-height:1.25}
+.tab .t,.tab .d{text-wrap:balance}
+.tab .d{display:block;font-size:var(--small);line-height:1.35;margin-top:.2rem;font-variant-numeric:tabular-nums}
+.tab:hover{color:var(--fg);border-bottom-color:var(--line)}
 .tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--gold)}
-.tab:hover{color:var(--fg)}
-.tab:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.tab[aria-selected="true"] .d{color:var(--gold-text)}
+.tab:focus-visible{outline-offset:-2px}
 
-/* cases */
-main{padding-block:2.75rem 3rem}
-.intro{display:grid;grid-template-columns:230px minmax(0,1fr);gap:2.25rem;padding-bottom:2.2rem;margin-bottom:.4rem;border-bottom:1px solid var(--line)}
-.intro .co{font-family:var(--f-display);font-weight:700;font-size:1.35rem;line-height:1.2}
-.intro .when{font-family:var(--f-mono);font-size:.76rem;color:var(--muted);display:block;margin-top:.3rem}
-.intro p{margin:0 0 .8rem;max-width:66ch}
-.ladder{list-style:none;margin:.4rem 0 0;padding:0;display:grid;gap:.45rem;max-width:66ch}
-.ladder li{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:.8rem;font-size:.92rem}
-.ladder .y{font-family:var(--f-mono);font-size:.78rem;color:var(--muted);padding-top:.1rem;font-variant-numeric:tabular-nums}
-.ladder b{font-weight:600}
-.sec-label{font-family:var(--f-mono);font-size:.76rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0 0 1.6rem}
-.case{display:grid;grid-template-columns:230px minmax(0,1fr);gap:2.25rem;padding-block:2.6rem;border-top:1px solid var(--line)}
+/* ---------- panels and cases: one two-column grid ---------- */
+main{padding-block:clamp(2.5rem,5vw,3.5rem) 3.5rem}
+.intro,.case,.also,.toolsrow{display:grid;grid-template-columns:var(--fig) minmax(0,1fr);column-gap:var(--gap);row-gap:1.25rem}
+.intro{padding-bottom:2.5rem;border-bottom:1px solid var(--line)}
+.intro .co{display:block;font-family:var(--f-display);font-weight:700;font-size:1.5rem;line-height:1.2}
+.intro .when{display:block;font-size:var(--small);color:var(--muted);line-height:1.5;margin-top:.5rem}
+.intro p{margin:0 0 1rem;max-width:68ch}
+.scope{font-size:1.0625rem}
+.ladder{list-style:none;margin:.75rem 0 0;padding:0;display:grid;max-width:68ch;border-top:1px solid var(--line)}
+.ladder li{display:grid;grid-template-columns:11.5rem minmax(0,1fr);column-gap:1.25rem;padding-block:.7rem;border-bottom:1px solid var(--line);font-size:.9375rem;line-height:1.5}
+.ladder .y{font-size:var(--small);color:var(--muted);font-variant-numeric:tabular-nums}
+
+.case{padding-block:3rem;border-top:1px solid var(--line);scroll-margin-top:calc(var(--tabbar-h) + 16px)}
 .intro + .case{border-top:0}
-.fig{display:flex;flex-direction:column;gap:.15rem}
-.fig .co{font-family:var(--f-mono);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.fig .when{font-family:var(--f-mono);font-size:.74rem;color:var(--muted);margin-bottom:1rem}
-.fig .big{font-family:var(--f-display);font-weight:700;font-size:3rem;line-height:1;color:var(--fg);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.fig{display:flex;flex-direction:column;align-self:start;min-width:0}
+.fig .co{color:var(--muted)}
+.fig .when{font-size:var(--small);color:var(--muted);line-height:1.45;margin:.25rem 0 1.25rem}
+.fig .big{font-family:var(--f-display);font-weight:700;font-size:clamp(2.5rem,1.9rem + 1.8vw,3.25rem);line-height:1;color:var(--fg);letter-spacing:-.025em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .fig .big.up{color:var(--up)}
-.fig .what{font-size:.9rem;color:var(--fg);font-weight:500;line-height:1.35;margin-top:.45rem}
-.fig .src{font-size:.74rem;color:var(--muted);line-height:1.4;margin-top:.35rem}
-.fig .big2{font-family:var(--f-display);font-weight:600;font-size:1.6rem;line-height:1;margin-top:1.1rem;font-variant-numeric:tabular-nums}
-h2{font-family:var(--f-display);font-weight:600;font-size:1.5rem;line-height:1.25;margin:0 0 .7rem;text-wrap:balance}
-.case p{margin:0 0 .9rem;max-width:66ch}
-.case ul{margin:0 0 1rem;padding-left:1.1rem;max-width:66ch}
-.case li{margin-bottom:.5rem}
-.case li::marker{color:var(--gold)}
-.case li b{font-weight:600}
-.note{font-size:.84rem;color:var(--muted);max-width:66ch;border-left:2px solid var(--line);padding-left:.8rem;margin-top:.4rem}
-.rolechip{display:inline-block;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.04em;border:1px solid var(--gold);background:var(--gold-soft);color:var(--fg);padding:.12rem .55rem;border-radius:4px;margin-bottom:.8rem}
+.fig .big2{font-family:var(--f-display);font-weight:700;font-size:1.75rem;line-height:1.05;letter-spacing:-.015em;margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fig .what{font-size:.9375rem;color:var(--fg);font-weight:500;line-height:1.45;margin-top:.5rem}
+.fig .src{font-size:var(--small);color:var(--muted);line-height:1.45;margin-top:1.25rem}
+.fig .src::before{content:"";display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:var(--gold);margin-right:.5rem;vertical-align:.05em}
+h2{font-family:var(--f-display);font-weight:600;font-size:clamp(1.35rem,1.1rem + .9vw,1.7rem);line-height:1.28;letter-spacing:-.01em;margin:0 0 1rem;text-wrap:balance;max-width:34ch}
+.case p{margin:0 0 1rem;max-width:68ch;text-wrap:pretty}
+.case ul,.also ul{list-style:none;margin:0 0 1.25rem;padding:0;max-width:68ch}
+.case li,.also li{position:relative;padding-left:1.35rem;margin-bottom:.7rem;text-wrap:pretty}
+.case li::before,.also li::before{content:"";position:absolute;left:0;top:.62em;width:.45rem;height:.45rem;border-radius:2px;background:var(--gold)}
+.note{font-size:.9375rem;line-height:1.6;color:var(--muted);max-width:68ch;border-left:3px solid var(--gold);background:var(--surface);border-radius:0 10px 10px 0;padding:.75rem 1rem;margin:.5rem 0 0}
+.note a{color:var(--fg)}
+.panel > .note{margin-left:calc(var(--fig) + var(--gap))}
+.rolechip{display:inline-flex;align-items:center;min-height:30px;font-size:var(--label);font-weight:600;letter-spacing:.02em;border:1px solid var(--gold);background:var(--gold-soft);color:var(--fg);padding:0 .8rem;border-radius:999px;margin-bottom:1rem}
 
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.6rem;margin:.3rem 0 1.1rem;max-width:66ch}
-.stat{background:var(--surface);border:1px solid var(--line);padding:.7rem .75rem;min-width:0}
-.stat .n{display:block;font-family:var(--f-display);font-weight:700;font-size:1.25rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;margin:.25rem 0 1.25rem;max-width:68ch}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;min-width:0}
+.stat .n{display:block;font-family:var(--f-display);font-weight:700;font-size:1.35rem;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .stat .n.up{color:var(--up)}
-.stat .k{display:block;font-size:.78rem;color:var(--muted);line-height:1.3;margin-top:.25rem}
+.stat .k{display:block;font-size:var(--small);color:var(--muted);line-height:1.4;margin-top:.35rem}
 
-.links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.2rem}
-.links a{font-size:.85rem;font-weight:500;text-decoration:none;border:1px solid var(--line);background:var(--surface);padding:.3rem .75rem;border-radius:999px}
-.links a::after{content:" ↗";color:var(--gold)}
+.links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.5rem}
+.links a{display:inline-flex;align-items:center;gap:.35rem;min-height:40px;font-size:.9375rem;font-weight:500;text-decoration:none;border:1px solid var(--line);background:var(--surface);padding:0 1rem;border-radius:999px;transition:border-color .15s}
+.links a::after{content:"↗";color:var(--gold-text);font-weight:600}
 .links a:hover{border-color:var(--gold)}
-.links a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
-.flow{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.3rem 0 1.1rem;font-size:.86rem}
-.flow .step{background:var(--surface);border:1px solid var(--line);padding:.32rem .7rem;border-radius:4px;font-weight:500}
-.flow .step.human{border-color:var(--gold);background:var(--gold-soft)}
-.flow .arr{color:var(--muted)}
+.flow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.25rem 0 1.4rem;font-size:.9375rem;max-width:68ch}
+.flow .step{display:inline-flex;align-items:center;min-height:36px;background:var(--surface);border:1px solid var(--line);padding:0 .9rem;border-radius:999px;font-weight:500}
+.flow .step.human{border-color:var(--gold);background:var(--gold-soft);font-weight:600}
+.flow .arr{color:var(--gold-text);font-weight:600}
 
-.tools{display:flex;flex-wrap:wrap;gap:.45rem}
-.tools span{font-size:.84rem;border:1px solid var(--line);padding:.22rem .65rem;border-radius:999px;background:var(--surface)}
+.also{border-top:1px solid var(--line);padding-block:2.5rem 0}
+.also .co,.toolsrow .co{color:var(--muted);padding-top:.15rem}
+.also ul{margin-bottom:0}
+
+.toolsrow{border-top:1px solid var(--line);margin-top:3rem;padding-top:2.5rem}
+.toolsrow + .toolsrow{margin-top:2.5rem}
+.tools{display:flex;flex-wrap:wrap;gap:.5rem}
+.tools span{display:inline-flex;align-items:center;min-height:34px;font-size:var(--small);font-weight:500;border:1px solid var(--line);padding:0 .85rem;border-radius:999px;background:var(--surface)}
+.bgrow dl{margin:0;display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:.6rem 1.25rem;font-size:1rem;max-width:68ch}
+.bgrow dt{font-weight:600}
+.bgrow dd{margin:0}
 .todo{background:var(--todo);color:var(--todo-fg);padding:0 .3em;border-radius:3px;font-weight:600}
-.toolsrow{border-top:1px solid var(--line);margin-top:1rem;padding-top:2rem;display:grid;grid-template-columns:230px minmax(0,1fr);gap:2.25rem}
-.toolsrow .co{font-family:var(--f-mono);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-footer{border-top:1px solid var(--line);padding-block:1.5rem 2.75rem;color:var(--muted);font-size:.84rem}
-footer p{margin:0 0 .4rem;max-width:80ch}
 
-@media (max-width:820px){
+footer{border-top:1px solid var(--line);padding-block:1.75rem 3rem;color:var(--muted);font-size:.9375rem}
+footer p{margin:0;max-width:90ch}
+footer a{color:var(--fg)}
+
+/* ---------- desktop: keep the result figure in view while reading ---------- */
+@media (min-width:861px){
+  .fig{position:sticky;top:calc(var(--tabbar-h) + 24px)}
+}
+
+/* ---------- tablet ---------- */
+@media (max-width:1024px){
+  :root{--fig:13.5rem;--gap:2.25rem;--col-gap:2rem}
+}
+@media (max-width:860px){
+  :root{--col-gap:1.5rem}
   .results{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .res{border-right:0;border-bottom:1px solid var(--mast-line);padding:1.2rem 1rem 1.2rem 0}
-  .res + .res{padding-left:0}
-  .res:nth-child(odd){padding-right:1rem;border-right:1px solid var(--mast-line)}
-  .res:nth-child(even){padding-left:1rem}
-  .res:nth-last-child(-n+2){border-bottom:0}
+  .strip .grid3{grid-template-columns:minmax(0,1fr)}
+  .strip .grid3 > div{border-top-width:1px;border-top-color:var(--line);position:relative}
+  .strip .grid3 > div::before{content:"";position:absolute;left:0;top:-1px;width:3rem;height:2px;background:var(--gold)}
+  .intro,.case,.also,.toolsrow{grid-template-columns:minmax(0,1fr);row-gap:1rem}
+  .how li{grid-template-columns:minmax(0,1fr);row-gap:.3rem}
+  .panel > .note{margin-left:0}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* figure becomes a compact block above the story */
+  .case{row-gap:1.5rem;padding-block:2.5rem}
+  .fig{padding-bottom:1.5rem;border-bottom:1px dashed var(--line)}
+  .fig .big2{font-size:1.6rem}
+  h2{max-width:none}
 }
-@media (max-width:680px){
-  .case,.intro,.toolsrow{grid-template-columns:minmax(0,1fr);gap:1.1rem}
-  .fig .big{font-size:2.6rem}
+
+/* ---------- phone ---------- */
+@media (max-width:560px){
+  :root{--col-gap:1rem;--tabbar-h:96px}
+  body{font-size:16px}
   .topbar{margin-bottom:2.25rem}
-  .ladder li{grid-template-columns:minmax(0,1fr);gap:0}
+  .results{padding-bottom:1.75rem}
+  .res{padding-top:1.1rem;margin-top:1.1rem}
+  .res .l{font-size:.9375rem}
+  .tab{padding:.8rem 0 .7rem}
+  .tab .t{font-size:.9375rem}
+  .tab .d{font-size:var(--label)}
+  .ladder li{grid-template-columns:minmax(0,1fr);row-gap:.15rem}
+  .bgrow dl{grid-template-columns:minmax(0,1fr);gap:.15rem}
+  .bgrow dd{margin-bottom:.75rem}
+  .contact{gap:.75rem 1.25rem}
+  .stat{padding:.8rem .85rem}
+  .stat .n{font-size:1.2rem}
 }
+
 @media (prefers-reduced-motion:no-preference){.panel{animation:fade .25s ease}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @keyframes fade{from{opacity:.4}to{opacity:1}}
 </style>
 
@@ -168,30 +244,67 @@ footer p{margin:0 0 .4rem;max-width:80ch}
     </div>
     <div class="hero">
       <h1>Ricardo Gottardo</h1>
-      <p class="role">Growth Marketing Manager · Relay Commerce</p>
+      <p class="role"><span lang="en">Growth marketer · demand generation, SEO, paid media, analytics · remote</span><span lang="pt">Growth marketer · geração de demanda, SEO, mídia paga, analytics · remoto</span></p>
       <p class="lede">
-        <span lang="en">I lead growth for SmartrMail, Fomo and Sales Pop, three Shopify apps used by 30,000+ merchants. I run it with a system I built in Claude Code: 15 AI agents do the research, drafts, data pulls and checks, and I decide what goes live.</span>
-        <span lang="pt">Lidero o growth da SmartrMail, da Fomo e da Sales Pop, três apps da Shopify usados por mais de 30 mil lojistas. Toco isso com um sistema que construí no Claude Code: 15 agentes de IA fazem pesquisa, rascunhos, extração de dados e checagens, e eu decido o que vai ao ar.</span>
+        <span lang="en">I build new acquisition engines, like Cast Group's first digital sales channel or Sales Pop's new site. To run the weekly marketing work I built 15 AI agents in Claude Code, which research, draft, pull data and check before I decide what ships.</span>
+        <span lang="pt">Construo motores de aquisição novos, como o primeiro canal digital de vendas da Cast Group ou o site novo da Sales Pop. Para tocar o trabalho semanal de marketing construí 15 agentes de IA no Claude Code, que pesquisam, rascunham, puxam dados e checam antes de eu decidir o que vai ao ar.</span>
       </p>
       <p class="sub">
-        <span lang="en">6+ years in demand generation, SEO, paid media and tracking. Before Relay I spent 5 years at GH Branding, a branding and growth agency in Brazil, going from analyst to Growth Marketing Manager and leading a team of 30.</span>
-        <span lang="pt">Mais de 6 anos em geração de demanda, SEO, mídia paga e mensuração. Antes da Relay, passei 5 anos na GH Branding, agência de branding e growth no Brasil, indo de analista a Growth Marketing Manager e liderando um time de 30 pessoas.</span>
+        <span lang="en">6+ years in growth. At Relay Commerce I lead growth for SmartrMail, Fomo and Sales Pop, three Shopify apps used by 30,000+ merchants. Before that I spent five years at GH Branding in Brazil, where I went from analyst to Growth Marketing Manager and led a team of 30 across paid media, content and design.</span>
+        <span lang="pt">Mais de 6 anos em growth. Na Relay Commerce lidero o growth da SmartrMail, da Fomo e da Sales Pop, três apps da Shopify usados por mais de 30 mil lojistas. Antes disso passei cinco anos na GH Branding, no Brasil, onde fui de analista a Growth Marketing Manager e liderei um time de 30 pessoas entre mídia paga, conteúdo e design.</span>
       </p>
       <div class="contact">
         <a href="https://www.linkedin.com/in/ricardo-gottardo/" target="_blank" rel="noopener">linkedin.com/in/ricardo-gottardo</a>
         <span class="email">rgottardosr@gmail.com</span>
+        <span><span lang="en">Rio Grande do Sul, Brazil · remote</span><span lang="pt">Rio Grande do Sul, Brasil · remoto</span></span>
       </div>
     </div>
   </div>
   <div class="band">
-    <div class="wrap results" aria-label="Results">
+    <div class="wrap results six" aria-label="Results">
       <div class="res"><span class="v">+292%</span><span class="l"><span lang="en">new proposal value, Cast Group</span><span lang="pt">em valor de novas propostas, Cast Group</span></span><span class="p">GH Branding · 2023–2025</span></div>
-      <div class="res"><span class="v">+39.48%</span><span class="l"><span lang="en">revenue, Santa Lolla e-commerce</span><span lang="pt">de receita, e-commerce da Santa Lolla</span></span><span class="p">GH Branding · 2022–2023</span></div>
+      <div class="res"><span class="v">−89%</span><span class="l"><span lang="en">SmartrMail cost per install, in three days</span><span lang="pt">no custo por install da SmartrMail, em três dias</span></span><span class="p">Relay Commerce · 2026</span></div>
       <div class="res"><span class="v">+115%</span><span class="l"><span lang="en">SmartrMail blog clicks from Google</span><span lang="pt">cliques do blog da SmartrMail no Google</span></span><span class="p"><span lang="en">Nov vs Sep 2026 · Search Console</span><span lang="pt">nov × set/2026 · Search Console</span></span></div>
       <div class="res"><span class="v">+3,000</span><span class="l"><span lang="en">monthly leads, Neoway</span><span lang="pt">leads por mês, Neoway</span></span><span class="p">GH Branding · 2020–2021</span></div>
+      <div class="res"><span class="v">+39.48%</span><span class="l"><span lang="en">revenue, Santa Lolla e-commerce</span><span lang="pt">de receita, e-commerce da Santa Lolla</span></span><span class="p">GH Branding · 2022–2023</span></div>
+      <div class="res"><span class="v">+100%</span><span class="l"><span lang="en">add-to-cart year over year, Wrensilva</span><span lang="pt">em adições ao carrinho ano contra ano, Wrensilva</span></span><span class="p">MVR Digital · 2025–2026</span></div>
     </div>
   </div>
 </header>
+
+<section class="strip" aria-label="What I do">
+  <div class="wrap">
+    <p class="sec-label"><span lang="en">What I do</span><span lang="pt">O que eu faço</span></p>
+    <div class="grid3">
+      <div>
+        <h3><span lang="en">Build demand where none exists</span><span lang="pt">Construo demanda onde ela não existe</span></h3>
+        <p><span lang="en">Cast Group, a 2,500-person IT company, had never run digital marketing for sales and its HubSpot was empty when I took the account. I built paid and organic acquisition from scratch.</span><span lang="pt">A Cast Group, empresa de TI com 2.500 pessoas, nunca tinha feito marketing digital para vendas e o HubSpot estava vazio quando assumi a conta. Construí a aquisição paga e orgânica do zero.</span></p>
+        <span class="proof"><span lang="en">+292% new proposal value</span><span lang="pt">+292% no valor de novas propostas</span></span>
+      </div>
+      <div>
+        <h3><span lang="en">Read CAC by channel, then cut it</span><span lang="pt">Leio o CAC por canal e corto onde dá</span></h3>
+        <p><span lang="en">At Relay I put three brands on one GA4 and GTM standard and passed UTMs into the app, so acquisition cost reads channel by channel. Restructuring SmartrMail's Shopify App Store ads then cut its cost per install in three days.</span><span lang="pt">Na Relay coloquei três marcas num padrão único de GA4 e GTM e levei as UTMs para dentro do app, para o custo de aquisição ser lido canal a canal. Depois, a reestruturação dos anúncios da SmartrMail na Shopify App Store cortou o custo por install em três dias.</span></p>
+        <span class="proof"><span lang="en">−89% SmartrMail cost per install</span><span lang="pt">−89% no custo por install da SmartrMail</span></span>
+      </div>
+      <div>
+        <h3><span lang="en">Run marketing with AI agents</span><span lang="pt">Toco o marketing com agentes de IA</span></h3>
+        <p><span lang="en">The weekly SEO, blog, social, newsletter and reporting for three brands is drafted, pulled and checked by 15 agents I built in Claude Code, which publish nothing until I approve it.</span><span lang="pt">O SEO, o blog, o social, a newsletter e os relatórios semanais de três marcas são rascunhados, levantados e checados por 15 agentes que construí no Claude Code, que não publicam nada até eu aprovar.</span></p>
+        <span class="proof"><span lang="en">11 → 24 social pieces a month</span><span lang="pt">11 → 24 peças de social por mês</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="strip" aria-label="How I work">
+  <div class="wrap">
+    <p class="sec-label"><span lang="en">How I work</span><span lang="pt">Como eu trabalho</span></p>
+    <ul class="how">
+      <li><b><span lang="en">Goals tied to buyers</span><span lang="pt">Meta amarrada ao comprador</span></b><span><span lang="en">At Cast the goal was meetings booked for the SDRs, because with a narrow, qualified audience raw lead volume would have misled the team. At SmartrMail the SEO goal counts only searches with a US CPC above $1.</span><span lang="pt">Na Cast a meta era reunião agendada para os SDRs, porque, com um público estreito e qualificado, volume bruto de lead enganaria o time. Na SmartrMail a meta de SEO conta só buscas com CPC acima de US$ 1 nos EUA.</span></span></li>
+      <li><b><span lang="en">Credit shared honestly</span><span lang="pt">Crédito dividido com honestidade</span></b><span><span lang="en">When Sales Pop installs rose 21%, the same weeks also brought a new price and a Built for Shopify badge, so I report the lift as shared with product.</span><span lang="pt">Quando os installs da Sales Pop subiram 21%, as mesmas semanas trouxeram preço novo e o selo Built for Shopify, então reporto a alta como dividida com o produto.</span></span></li>
+      <li><b><span lang="en">AI drafts, a person signs</span><span lang="pt">A IA rascunha, uma pessoa assina</span></b><span><span lang="en">Every blog post goes through a reviewer agent that didn't write it, before an approval click that only my login can record.</span><span lang="pt">Todo post de blog passa por um agente revisor que não o escreveu, antes de um clique de aprovação que só o meu login registra.</span></span></li>
+    </ul>
+  </div>
+</section>
 
 <nav class="tabbar" aria-label="Experience">
   <div class="wrap tabs" role="tablist">
@@ -208,7 +321,7 @@ footer p{margin:0 0 .4rem;max-width:80ch}
   <div class="intro">
     <div><span class="co">Relay Commerce</span><span class="when"><span lang="en">Growth Marketing Manager · Mar 2026 – now · Remote, US company</span><span lang="pt">Growth Marketing Manager · mar/2026 – hoje · remoto, empresa dos EUA</span></span></div>
     <div>
-      <p><span lang="en">I own demand generation and organic growth for the Messaging portfolio: websites, SEO and content, analytics, paid media (Google Ads and Shopify App Store Ads), the partner program and the newsletter.</span><span lang="pt">Sou dono da geração de demanda e do crescimento orgânico do portfólio de Messaging: sites, SEO e conteúdo, analytics, mídia paga (Google Ads e Shopify App Store Ads), programa de parceiros e newsletter.</span></p>
+      <p class="scope"><span lang="en">I own demand generation and organic growth for three Shopify apps: SmartrMail (email marketing), Fomo and Sales Pop (social proof). That covers websites, SEO and content, analytics, paid media (Google Ads and Shopify App Store Ads), cross-sell, the partner program and the newsletter.</span><span lang="pt">Sou dono da geração de demanda e do crescimento orgânico de três apps da Shopify: SmartrMail (e-mail marketing), Fomo e Sales Pop (prova social). Isso cobre sites, SEO e conteúdo, analytics, mídia paga (Google Ads e Shopify App Store Ads), cross-sell, programa de parceiros e newsletter.</span></p>
       <div class="links">
         <a href="https://apps.shopify.com/smartrmail" target="_blank" rel="noopener">SmartrMail</a>
         <a href="https://apps.shopify.com/fomo" target="_blank" rel="noopener">Fomo</a>
@@ -230,18 +343,30 @@ footer p{margin:0 0 .4rem;max-width:80ch}
       <span class="src">Google Search Console</span>
     </div>
     <div>
-      <h2><span lang="en">A site migration, a dip, and blog search traffic above where it started</span><span lang="pt">Uma migração de site, uma queda e o tráfego de busca do blog acima de onde começou</span></h2>
+      <h2><span lang="en">A platform migration that ended with blog clicks 26% above where they started</span><span lang="pt">Uma migração de plataforma que terminou com os cliques do blog 26% acima do ponto de partida</span></h2>
       <p>
-        <span lang="en">I led SmartrMail's move from WordPress to Webflow (live around 31 August) and the organic program behind it. Clicks dipped after the move. By November the blog's clicks from Google had more than doubled from the September low and were 26% above July, and its average position had gone from about 20 to about 11.</span>
-        <span lang="pt">Liderei a mudança da SmartrMail do WordPress para o Webflow (no ar por volta de 31 de agosto) e o programa orgânico por trás dela. Os cliques caíram depois da mudança. Em novembro, os cliques do blog no Google tinham mais que dobrado desde o fundo de setembro e estavam 26% acima de julho, e a posição média tinha ido de cerca de 20 para cerca de 11.</span>
+        <span lang="en">SmartrMail had to move from WordPress to Webflow with a 1,000-page blog without losing the posts that already brought in search traffic. I led the migration, live around 31 August, and the organic program behind it. Clicks dipped after the move, then climbed until November, when they were more than double the September low; by then the blog's average position had gone from about 20 to about 11.</span>
+        <span lang="pt">A SmartrMail precisava sair do WordPress para o Webflow com um blog de 1.000 páginas, sem perder no caminho os posts que já traziam tráfego de busca. Liderei a migração, no ar por volta de 31 de agosto, e o programa orgânico por trás dela. Os cliques caíram depois da mudança e subiram até novembro, quando estavam em mais que o dobro do fundo de setembro; a essa altura a posição média do blog tinha ido de cerca de 20 para cerca de 11.</span>
       </p>
       <ul>
-        <li><span lang="en"><b>Audit of 1,000 blog pages</b>, each marked keep, update or retire from Search Console clicks, impressions and backlinks only. 85% were retired with 301 redirects and 147 kept.</span><span lang="pt"><b>Auditoria de 1.000 páginas do blog</b>, cada uma marcada manter, atualizar ou aposentar só com cliques e impressões do Search Console e backlinks. 85% foram aposentadas com redirect 301 e 147 mantidas.</span></li>
-        <li><span lang="en"><b>143 articles rebuilt</b> in the Webflow CMS on the same URLs, with one URL format and 301s from every old variant.</span><span lang="pt"><b>143 artigos reconstruídos</b> no CMS do Webflow nas mesmas URLs, com um formato único de URL e 301 de todas as variantes antigas.</span></li>
-        <li><span lang="en"><b>Launch in steps:</b> content in two batches, articles over a week, then the full site.</span><span lang="pt"><b>Lançamento em etapas:</b> conteúdo em dois lotes, artigos ao longo de uma semana e depois o site inteiro.</span></li>
-        <li><span lang="en"><b>An SEO goal built on buyer-intent searches</b> (queries with a US CPC above $1) instead of total traffic, with weekly reviews and a refresh cycle.</span><span lang="pt"><b>Meta de SEO por intenção de compra</b> (buscas com CPC acima de US$ 1 nos EUA) no lugar do tráfego total, com revisão semanal e ciclo de atualização.</span></li>
+        <li><span lang="en"><b>Audit of 1,000 blog pages</b>, each marked keep, update or retire from Search Console clicks, impressions and backlinks alone. 85% were retired with 301 redirects and 147 were kept.</span><span lang="pt"><b>Auditoria de 1.000 páginas do blog</b>, cada uma marcada manter, atualizar ou aposentar só com cliques e impressões do Search Console e backlinks. 85% foram aposentadas com redirect 301 e 147 mantidas.</span></li>
+        <li><span lang="en"><b>143 articles rebuilt</b> in the Webflow CMS on their old URLs, with one URL format and 301s from every old variant, launched in two content batches over a week before the full site.</span><span lang="pt"><b>143 artigos reconstruídos</b> no CMS do Webflow nas URLs antigas, com um formato único de URL e 301 de todas as variantes, lançados em dois lotes de conteúdo ao longo de uma semana antes do site inteiro.</span></li>
+        <li><span lang="en"><b>An SEO goal built on buyer intent</b>, counting queries with a US CPC above $1, with weekly reviews and a refresh cycle.</span><span lang="pt"><b>Meta de SEO por intenção de compra</b>, contando buscas com CPC acima de US$ 1 nos EUA, com revisão semanal e ciclo de atualização.</span></li>
       </ul>
-      <p class="note"><span lang="en">November includes the Black Friday season, when SmartrMail's subject-line guides peak. Leaving out 23 to 30 November, daily clicks were still up 69% on September.</span><span lang="pt">Novembro inclui a temporada de Black Friday, quando os guias de linhas de assunto da SmartrMail têm pico. Sem os dias 23 a 30 de novembro, os cliques diários ainda subiram 69% sobre setembro.</span></p>
+      <p class="note"><span lang="en">November includes Black Friday, when SmartrMail's subject-line guides peak. Leaving out 23 to 30 November, daily clicks were still up 69% on September.</span><span lang="pt">Novembro inclui a Black Friday, quando os guias de linhas de assunto da SmartrMail têm pico. Sem os dias 23 a 30 de novembro, os cliques diários ainda subiram 69% sobre setembro.</span></p>
+    </div>
+  </article>
+
+  <article class="case" id="paid">
+    <div class="fig">
+      <span class="co">SmartrMail</span>
+      <span class="when">2026</span>
+      <span class="big up">−89%</span>
+      <span class="what"><span lang="en">cost per install, three days after the restructure</span><span lang="pt">no custo por install, três dias depois da reestruturação</span></span>
+    </div>
+    <div>
+      <h2><span lang="en">Cost per install cut by 89% in three days</span><span lang="pt">Custo por install 89% menor em três dias</span></h2>
+      <p><span lang="en">When I restructured SmartrMail's Shopify App Store ads, the cost per install fell 89% within three days. The account detail stays private, like the rest of Relay's absolute numbers.</span><span lang="pt">Quando reestruturei os anúncios da SmartrMail na Shopify App Store, o custo por install caiu 89% em três dias. O detalhe da conta fica privado, como os outros números absolutos da Relay.</span></p>
     </div>
   </article>
 
@@ -256,17 +381,42 @@ footer p{margin:0 0 .4rem;max-width:80ch}
       <span class="src">Shopify Partner Dashboard</span>
     </div>
     <div>
-      <h2><span lang="en">New positioning, a new site in one month, and installs going up</span><span lang="pt">Posicionamento novo, site novo em um mês e installs subindo</span></h2>
+      <h2><span lang="en">Sales Pop: a new site in one month, and installs up 21% in a lift shared with product</span><span lang="pt">Sales Pop: site novo em um mês e installs 21% maiores, numa alta dividida com o produto</span></h2>
       <p>
-        <span lang="en">Sales Pop is a social-proof popup app for Shopify and our company's priority for Q4. I led the research, positioning and copy for its new site in September, then the BFCM campaign across our three brands.</span>
-        <span lang="pt">A Sales Pop é um app de pop-ups de prova social para a Shopify e a prioridade da empresa no Q4. Liderei a pesquisa, o posicionamento e a copy do site novo em setembro e depois a campanha de BFCM das três marcas.</span>
+        <span lang="en">Sales Pop, a social-proof popup app for Shopify, was the company's priority for Q4, which meant new positioning and a new site before Black Friday. I led the research, positioning and copy for a new site in September, then the BFCM campaign across our three brands.</span>
+        <span lang="pt">A Sales Pop, app de pop-ups de prova social para a Shopify, era a prioridade da empresa no Q4, o que pedia posicionamento e site novos antes da Black Friday. Liderei a pesquisa, o posicionamento e a copy do site novo em setembro e depois a campanha de BFCM das três marcas.</span>
       </p>
       <ul>
-        <li><span lang="en"><b>From research to launch in one month:</b> a benchmark of the category's leading sites became a 14-section page blueprint, then prototypes in English and Portuguese, refined over two rounds of team feedback.</span><span lang="pt"><b>Da pesquisa ao lançamento em um mês:</b> o benchmark dos principais sites da categoria virou um blueprint de 14 seções e depois protótipos em inglês e português, refinados em duas rodadas de feedback do time.</span></li>
-        <li><span lang="en"><b>15 blog posts at launch</b>, with copy and on-page SEO written for the brand's main search terms and analytics live from day one.</span><span lang="pt"><b>15 posts no lançamento</b>, com copy e SEO on-page escritos para os principais termos da marca e analytics no ar desde o primeiro dia.</span></li>
-        <li><span lang="en"><b>Weekly installs averaged 21% more in November than in October</b>, and Black Friday week was 128% above two weeks earlier. By a GA4 proxy, App Store ads brought only a small share, so most of the rise came from outside App Store ads.</span><span lang="pt"><b>A média semanal de installs foi 21% maior em novembro do que em outubro</b>, e a semana da Black Friday ficou 128% acima de duas semanas antes. Por um proxy do GA4, o anúncio da App Store trouxe só uma parte pequena, então a maior parte da alta veio de fora dele.</span></li>
+        <li><span lang="en"><b>Research to launch in one month:</b> a benchmark of the category's leading sites became a 14-section page blueprint, then prototypes in English and Portuguese, refined over two rounds of team feedback.</span><span lang="pt"><b>Da pesquisa ao lançamento em um mês:</b> o benchmark dos principais sites da categoria virou um blueprint de 14 seções e depois protótipos em inglês e português, refinados em duas rodadas de feedback do time.</span></li>
+        <li><span lang="en"><b>15 blog posts at launch</b>, written for the brand's main search terms, with analytics live from day one.</span><span lang="pt"><b>15 posts no lançamento</b>, escritos para os principais termos da marca, com analytics no ar desde o primeiro dia.</span></li>
+        <li><span lang="en"><b>Most of the lift came from outside paid:</b> by a GA4 proxy, App Store ads brought only a small share of the new installs.</span><span lang="pt"><b>A maior parte da alta veio de fora da mídia paga:</b> por um proxy do GA4, o anúncio da App Store trouxe só uma parte pequena dos installs novos.</span></li>
       </ul>
       <p class="note"><span lang="en">The same weeks also had product changes (a new price and a Built for Shopify badge), so the lift is shared. I don't credit it to marketing alone.</span><span lang="pt">As mesmas semanas tiveram mudanças de produto (preço novo e selo Built for Shopify), então a alta é compartilhada. Não atribuo só ao marketing.</span></p>
+    </div>
+  </article>
+
+  <article class="case" id="fomo">
+    <div class="fig">
+      <span class="co">Fomo</span>
+      <span class="when">2026</span>
+      <span class="big up">57 → 71</span>
+      <span class="what"><span lang="en">Domain Rating on the new domain, in about six weeks</span><span lang="pt">de Domain Rating no domínio novo, em cerca de seis semanas</span></span>
+      <span class="big2">449</span>
+      <span class="what"><span lang="en">redirect rules mapped and live</span><span lang="pt">regras de redirect mapeadas e no ar</span></span>
+      <span class="src">Ahrefs</span>
+    </div>
+    <div>
+      <h2><span lang="en">Fomo's new domain went from DR 57 to 71 while two competing blogs became one</span><span lang="pt">O domínio novo da Fomo foi de DR 57 para 71 enquanto dois blogs concorrentes viravam um</span></h2>
+      <p>
+        <span lang="en">When Fomo moved to a new domain, an audit confirmed by an independent check found it was also running two indexable blogs: an old one on a subdomain and the new one on the main site, with 33 posts on the same slug in both. The new domain went from DR 57 to 71 in about six weeks, with product terms ranking in the top 10.</span>
+        <span lang="pt">Quando a Fomo mudou para um domínio novo, uma auditoria confirmada por uma checagem independente achou que ela também tinha dois blogs indexáveis: um antigo num subdomínio e o novo no site principal, com 33 posts no mesmo slug nos dois. O domínio novo foi de DR 57 para 71 em cerca de seis semanas, com termos de produto no top 10.</span>
+      </p>
+      <ul>
+        <li><span lang="en">449 permanent redirects sending every old URL to a destination on the new blog, approved by me and all working by 14 October.</span><span lang="pt">449 redirects permanentes levando cada URL antiga a um destino no blog novo, aprovados por mim e todos funcionando em 14 de outubro.</span></li>
+        <li><span lang="en">A new sitemap of 247 URLs, built and checked, with every URL returning 200.</span><span lang="pt">Um sitemap novo de 247 URLs, montado e conferido, com todas respondendo 200.</span></li>
+        <li><span lang="en">Before 156 never-published posts went live, 659 broken or outdated links were fixed in 112 of them, all in staging after a full backup.</span><span lang="pt">Antes de 156 posts que nunca tinham ido ao ar serem publicados, 659 links quebrados ou desatualizados foram corrigidos em 112 deles, tudo em staging e com backup completo antes.</span></li>
+      </ul>
+      <p class="note"><span lang="en">No traffic result from the blog merge to report yet. Google's recrawl of the redirects is being monitored.</span><span lang="pt">Ainda sem resultado de tráfego da fusão dos blogs para mostrar. O rastreamento dos redirects pelo Google está sendo acompanhado.</span></p>
     </div>
   </article>
 
@@ -280,10 +430,10 @@ footer p{margin:0 0 .4rem;max-width:80ch}
       <span class="what"><span lang="en">social pieces planned per month for the three brands (+118%)</span><span lang="pt">peças de social planejadas por mês para as três marcas (+118%)</span></span>
     </div>
     <div>
-      <h2><span lang="en">Repetitive marketing work delegated to 15 AI agents, with me approving</span><span lang="pt">Trabalho repetitivo de marketing delegado a 15 agentes de IA, com a minha aprovação</span></h2>
+      <h2><span lang="en">A social plan that more than doubled, run by 15 AI agents with every piece approved by me</span><span lang="pt">Um plano de social que mais que dobrou, tocado por 15 agentes de IA com cada peça aprovada por mim</span></h2>
       <p>
-        <span lang="en">Three brands need SEO, blog, social, newsletter and reporting every week. I built an agency of 15 agents that works inside the team's tools (Search Console, GA4, Webflow, Shortcut, Buffer, Slack) on scheduled routines, and I approve everything that ships. The social plan went from 11 to 24 pieces a month, two per brand per week.</span>
-        <span lang="pt">Três marcas precisam de SEO, blog, social, newsletter e relatórios toda semana. Construí uma agência de 15 agentes que trabalha dentro das ferramentas do time (Search Console, GA4, Webflow, Shortcut, Buffer, Slack) em rotinas agendadas, e eu aprovo tudo o que sai. O plano de social foi de 11 para 24 peças por mês, duas por marca por semana.</span>
+        <span lang="en">Three brands need SEO, blog, social, newsletter and reporting every week. I built an agency of 15 agents that works on scheduled routines inside the team's tools (Search Console, GA4, Webflow, Shortcut, Buffer, Slack), while I approve everything that ships. The social plan went from 11 to 24 pieces a month, two per brand per week.</span>
+        <span lang="pt">Três marcas precisam de SEO, blog, social, newsletter e relatório toda semana. Construí uma agência de 15 agentes que trabalha em rotinas agendadas dentro das ferramentas do time (Search Console, GA4, Webflow, Shortcut, Buffer, Slack), enquanto eu aprovo tudo o que sai. O plano de social foi de 11 para 24 peças por mês, duas por marca por semana.</span>
       </p>
       <div class="flow" aria-label="Flow">
         <span class="step">Brief</span><span class="arr">→</span>
@@ -294,8 +444,8 @@ footer p{margin:0 0 .4rem;max-width:80ch}
         <span class="step"><span lang="en">Publishing</span><span lang="pt">Publicação</span></span>
       </div>
       <ul>
-        <li><span lang="en"><b>A reviewer that isn't the writer.</b> On 25 September a separate agent found three blockers in a post already staged in the CMS, including a wrong legal claim about CAN-SPAM. Review became mandatory for every blog post that day.</span><span lang="pt"><b>Um revisor que não é o redator.</b> Em 25 de setembro, um agente separado achou três travas num post já em staging no CMS, entre elas uma afirmação jurídica errada sobre a CAN-SPAM. A revisão virou obrigatória para todo post de blog naquele dia.</span></li>
-        <li><span lang="en"><b>Approval only a human can give.</b> Approval is a click in a panel that only my login records, built after agents once quoted an approval phrase and four cards looked approved. A check stopped publishing before anything went out.</span><span lang="pt"><b>Aprovação que só um humano dá.</b> A aprovação é um clique num painel que só o meu login registra, criado depois que agentes citaram uma frase de aprovação e quatro cards pareceram aprovados. Uma checagem parou a publicação antes de qualquer coisa sair.</span></li>
+        <li><span lang="en"><b>A reviewer that isn't the writer.</b> On 25 September a separate agent found three blockers in a post already staged in the CMS, one of them a wrong legal claim about CAN-SPAM. Review became mandatory for every blog post that day.</span><span lang="pt"><b>Um revisor que não é o redator.</b> Em 25 de setembro, um agente separado achou três travas num post já em staging no CMS, uma delas uma afirmação jurídica errada sobre a CAN-SPAM. A revisão virou obrigatória para todo post de blog naquele dia.</span></li>
+        <li><span lang="en"><b>Approval only a human can give.</b> Agents once quoted an approval phrase and four cards looked approved. A check stopped publishing before anything went out, and approval became a click in a panel that only my login records.</span><span lang="pt"><b>Aprovação que só um humano dá.</b> Uma vez agentes citaram uma frase de aprovação e quatro cards pareceram aprovados. Uma checagem parou a publicação antes de qualquer coisa sair, e a aprovação virou um clique num painel que só o meu login registra.</span></li>
         <li><span lang="en"><b>Hard limits.</b> Agents never change redirects or the sitemap, delete data or publish a whole site. A card reaches Done only with proof the agent checked itself, such as a live page.</span><span lang="pt"><b>Limites fixos.</b> Agentes nunca mexem em redirect ou sitemap, não apagam dados nem publicam o site inteiro. Um card só vai para Done com prova que o agente conferiu, como uma página no ar.</span></li>
       </ul>
     </div>
@@ -303,7 +453,7 @@ footer p{margin:0 0 .4rem;max-width:80ch}
 
   <article class="case" id="tracking">
     <div class="fig">
-      <span class="co">SmartrMail</span>
+      <span class="co"><span lang="en">SmartrMail and all three brands</span><span lang="pt">SmartrMail e as três marcas</span></span>
       <span class="when"><span lang="en">Sep 2026</span><span lang="pt">set/2026</span></span>
       <span class="big up">100%</span>
       <span class="what"><span lang="en">of tracked pricing-page elements with their own id, up from 1 of 9 CTAs firing</span><span lang="pt">dos elementos rastreados na página de preços com id próprio, contra 1 de 9 CTAs disparando antes</span></span>
@@ -311,39 +461,16 @@ footer p{margin:0 0 .4rem;max-width:80ch}
       <span class="what"><span lang="en">of new "CTA clicks" were a cookie banner, found and removed</span><span lang="pt">dos novos "cliques em CTA" eram o banner de cookies, achado e removido</span></span>
     </div>
     <div>
-      <h2><span lang="en">CTA tracking that survives a copy change</span><span lang="pt">Rastreio de CTA que sobrevive à troca de texto</span></h2>
+      <h2><span lang="en">CAC by channel the team can trust, starting with CTA tracking that no longer breaks</span><span lang="pt">CAC por canal em que o time confia, começando por um rastreio de CTA que não quebra mais</span></h2>
       <p>
-        <span lang="en">The old Google Tag Manager triggers matched button text, so they broke silently whenever copy changed. I rebuilt the tracker inside GTM, with no site deploy, so each CTA carries an id built from page, section and destination.</span>
-        <span lang="pt">Os gatilhos antigos do Google Tag Manager dependiam do texto do botão e quebravam em silêncio quando a copy mudava. Reconstruí o rastreio dentro do GTM, sem deploy no site, para cada CTA levar um id montado com página, seção e destino.</span>
+        <span lang="en">On SmartrMail's pricing page only 1 of 9 CTAs was firing, because the old Google Tag Manager triggers matched button text and broke silently whenever copy changed. I rebuilt the tracker inside GTM, with no site deploy, so each CTA carries an id built from page, section and destination.</span>
+        <span lang="pt">Na página de preços da SmartrMail só 1 de 9 CTAs disparava, porque os gatilhos antigos do Google Tag Manager dependiam do texto do botão e quebravam em silêncio quando a copy mudava. Reconstruí o rastreio dentro do GTM, sem deploy no site, para cada CTA levar um id montado com página, seção e destino.</span>
       </p>
       <ul>
         <li><span lang="en">After launch on 10 September, all 98 tracked elements on the pricing page had an id, and a CTA renamed for Black Friday kept its id.</span><span lang="pt">Depois do lançamento em 10 de setembro, os 98 elementos rastreados na página de preços tinham id, e um CTA renomeado para a Black Friday manteve o id.</span></li>
-        <li><span lang="en">For four days about 80% of recorded clicks were the cookie consent dialog. On 14 September the tracker began ignoring UI the page didn't build (consent dialog, chat widget, embedded forms), with CTA ids unchanged so numbers still compare.</span><span lang="pt">Por quatro dias, cerca de 80% dos cliques registrados eram o banner de cookies. Em 14 de setembro o rastreio passou a ignorar elementos que a página não criou (banner, chat, formulários embutidos), com os ids dos CTAs iguais, para os números seguirem comparáveis.</span></li>
-        <li><span lang="en">The same GTM and GA4 standard now covers all three brands.</span><span lang="pt">O mesmo padrão de GTM e GA4 hoje cobre as três marcas.</span></li>
+        <li><span lang="en">For four days about 80% of recorded clicks were the cookie consent dialog. On 14 September the tracker began ignoring UI the page didn't build (consent dialog, chat widget, embedded forms), with CTA ids unchanged so the numbers still compare.</span><span lang="pt">Por quatro dias, cerca de 80% dos cliques registrados eram o banner de cookies. Em 14 de setembro o rastreio passou a ignorar elementos que a página não criou (banner, chat, formulários embutidos), com os ids dos CTAs iguais, para os números seguirem comparáveis.</span></li>
+        <li><span lang="en">The same GA4 and GTM standard now covers all three brands, with UTMs passed into the app so CAC can be read per channel.</span><span lang="pt">O mesmo padrão de GA4 e GTM hoje cobre as três marcas, com as UTMs passando para dentro do app para o CAC ser lido por canal.</span></li>
       </ul>
-    </div>
-  </article>
-
-  <article class="case" id="fomo">
-    <div class="fig">
-      <span class="co">Fomo</span>
-      <span class="when"><span lang="en">Sep to Oct 2026</span><span lang="pt">set a out/2026</span></span>
-      <span class="big">449</span>
-      <span class="what"><span lang="en">redirect rules mapped and live</span><span lang="pt">regras de redirect mapeadas e no ar</span></span>
-      <span class="big2">100%</span>
-      <span class="what"><span lang="en">of the 247 URLs in the new sitemap, built and checked, return 200</span><span lang="pt">das 247 URLs do sitemap novo, montado e conferido, respondem 200</span></span>
-    </div>
-    <div>
-      <h2><span lang="en">Two blogs competing for the same searches, merged into one</span><span lang="pt">Dois blogs disputando a mesma busca, consolidados em um</span></h2>
-      <p>
-        <span lang="en">An audit, confirmed by an independent check, found Fomo had two indexable blogs, an old one on a subdomain and the new one on the main site, with 33 posts on the same slug in both.</span>
-        <span lang="pt">Uma auditoria, confirmada por uma checagem independente, achou dois blogs indexáveis na Fomo, um antigo num subdomínio e o novo no site principal, com 33 posts no mesmo slug nos dois.</span>
-      </p>
-      <ul>
-        <li><span lang="en">449 permanent redirects mapping every old URL to a destination on the new blog, approved by me and all working by 14 October.</span><span lang="pt">449 redirects permanentes levando cada URL antiga a um destino no blog novo, aprovados por mim e todos funcionando em 14 de outubro.</span></li>
-        <li><span lang="en">Before publishing 156 posts that had never gone live, 659 broken or outdated links were fixed in 112 of them, all in staging after a full backup.</span><span lang="pt">Antes de publicar 156 posts que nunca tinham ido ao ar, 659 links quebrados ou desatualizados foram corrigidos em 112 deles, tudo em staging e com backup completo antes.</span></li>
-      </ul>
-      <p class="note"><span lang="en">No traffic result to report yet. Google's recrawl of the redirects is being monitored.</span><span lang="pt">Ainda sem resultado de tráfego para mostrar. O rastreamento dos redirects pelo Google está sendo acompanhado.</span></p>
     </div>
   </article>
 
@@ -357,17 +484,26 @@ footer p{margin:0 0 .4rem;max-width:80ch}
       <span class="what"><span lang="en">to build, with Claude Code</span><span lang="pt">para construir, com o Claude Code</span></span>
     </div>
     <div>
-      <h2><span lang="en">Relay Rooftop: which posts work, across every brand</span><span lang="pt">Relay Rooftop: quais posts funcionam, em todas as marcas</span></h2>
+      <h2><span lang="en">Relay Rooftop: which social posts work, across seven brands, in one place</span><span lang="pt">Relay Rooftop: quais posts de social funcionam, em sete marcas, num lugar só</span></h2>
       <p>
-        <span lang="en">The answer was spread across Buffer, Meta, GA4, Search Console and a research agent that collects trends and competitor posts. I built Rooftop on Relay's internal app platform to pull it into one place. It writes the brief for next month's content calendar, and each brand's approver signs off inside it.</span>
-        <span lang="pt">A resposta estava espalhada entre Buffer, Meta, GA4, Search Console e um agente de pesquisa que coleta trends e posts de concorrentes. Construí o Rooftop na plataforma interna de apps da Relay para juntar tudo num lugar. Ele escreve o brief do calendário de conteúdo do mês seguinte, e o aprovador de cada marca dá o OK dentro dele.</span>
+        <span lang="en">Knowing which posts worked meant opening Buffer, Meta, GA4, Search Console and a research agent that collects trends and competitor posts. I built Rooftop on Relay's internal app platform to pull it together. It writes the brief for next month's content calendar, and each brand's approver signs off inside it.</span>
+        <span lang="pt">Saber quais posts funcionaram exigia abrir Buffer, Meta, GA4, Search Console e um agente de pesquisa que coleta trends e posts de concorrentes. Construí o Rooftop na plataforma interna de apps da Relay para juntar tudo. Ele escreve o brief do calendário de conteúdo do mês seguinte, e o aprovador de cada marca dá o OK dentro dele.</span>
       </p>
       <ul>
         <li><span lang="en">One UTM standard for every social post, because shortened LinkedIn links were landing as "Direct" in analytics.</span><span lang="pt">Um padrão único de UTM para todo post de social, porque os links encurtados do LinkedIn chegavam como "Direct" no analytics.</span></li>
-        <li><span lang="en">Intent events (a click toward an install) counted separately from installs and demos that actually happen.</span><span lang="pt">Eventos de intenção (um clique rumo à instalação) contados separados das instalações e demos que de fato acontecem.</span></li>
+        <li><span lang="en">Intent events (a click toward an install) counted apart from the installs and demos that actually happen.</span><span lang="pt">Eventos de intenção (um clique rumo à instalação) contados à parte das instalações e demos que de fato acontecem.</span></li>
       </ul>
     </div>
   </article>
+
+  <div class="also">
+    <span class="co"><span lang="en">Also in my scope</span><span lang="pt">Também no meu escopo</span></span>
+    <ul>
+      <li><span lang="en"><b>Cross-sell:</b> a motion designed so each app becomes an acquisition source for the other two.</span><span lang="pt"><b>Cross-sell:</b> um movimento desenhado para cada app virar fonte de aquisição para os outros dois.</span></li>
+      <li><span lang="en"><b>Partner program:</b> designed for affiliates and agencies.</span><span lang="pt"><b>Programa de parceiros:</b> desenhado para afiliados e agências.</span></li>
+      <li><span lang="en"><b>Relay Messaging newsletter:</b> I run it.</span><span lang="pt"><b>Newsletter Relay Messaging:</b> fica comigo.</span></li>
+    </ul>
+  </div>
   <p class="note" style="margin-top:1.5rem"><span lang="en">Relay figures are shown as percentages or scope (pages, redirects, agents). Absolute traffic, installs and revenue stay private.</span><span lang="pt">Os números da Relay aparecem em percentual ou escopo (páginas, redirects, agentes). Tráfego, installs e receita absolutos ficam privados.</span></p>
 </section>
 
@@ -376,7 +512,7 @@ footer p{margin:0 0 .4rem;max-width:80ch}
   <div class="intro">
     <div><span class="co">MVR Digital</span><span class="when"><span lang="en">Senior Performance Marketer · Dec 2025 – Feb 2026 · Remote, US agency</span><span lang="pt">Performance Marketer Sênior · dez/2025 – fev/2026 · remoto, agência dos EUA</span></span></div>
     <div>
-      <p><span lang="en">Paid media and email for US clients across Google, Meta and Klaviyo: A/B testing of audiences, creatives and bidding, QA of tracking and pixels, and daily pacing read from GA4, Looker Studio and HubSpot.</span><span lang="pt">Mídia paga e e-mail para clientes dos EUA em Google, Meta e Klaviyo: testes A/B de público, criativo e lance, QA de rastreio e pixels, e acompanhamento diário de ritmo no GA4, Looker Studio e HubSpot.</span></p>
+      <p class="scope"><span lang="en">Paid media and email for US clients on Google, Meta and Klaviyo, with A/B tests of audience, creative and bidding, tracking and pixel QA, and daily pacing read from GA4, Looker Studio and HubSpot.</span><span lang="pt">Mídia paga e e-mail para clientes dos EUA em Google, Meta e Klaviyo, com testes A/B de público, criativo e lance, QA de rastreio e pixels, e ritmo diário acompanhado no GA4, Looker Studio e HubSpot.</span></p>
     </div>
   </div>
   <article class="case" id="wrensilva">
@@ -390,8 +526,8 @@ footer p{margin:0 0 .4rem;max-width:80ch}
       <span class="src">Klaviyo · Shopify</span>
     </div>
     <div>
-      <h2><span lang="en">Email sent when the buyers actually read it</span><span lang="pt">E-mail enviado na hora em que o comprador de fato lê</span></h2>
-      <p><span lang="en">Wrensilva makes high-end record player consoles. I led the brand's email marketing on Klaviyo. A historical study of the best days and times to send showed where the old calendar was missing its readers, and I rebuilt the sending strategy around it.</span><span lang="pt">A Wrensilva faz consoles de toca-discos de alto padrão. Liderei o e-mail marketing da marca no Klaviyo. Um estudo histórico dos melhores dias e horários de envio mostrou onde o calendário antigo perdia os leitores, e reconstruí a estratégia de envio em cima disso.</span></p>
+      <h2><span lang="en">Add-to-cart doubled once email went out when buyers actually read it</span><span lang="pt">Adições ao carrinho dobraram quando o e-mail passou a sair na hora em que o comprador lê</span></h2>
+      <p><span lang="en">Wrensilva, which makes high-end record player consoles, had an email calendar that was missing its readers. I led the brand's email marketing on Klaviyo, ran a historical study of the best days and times to send, and rebuilt the sending strategy around what it showed.</span><span lang="pt">A Wrensilva, que faz consoles de toca-discos de alto padrão, tinha um calendário de e-mail que perdia os leitores. Liderei o e-mail marketing da marca no Klaviyo, fiz um estudo histórico dos melhores dias e horários de envio e reconstruí a estratégia de envio em cima do que ele mostrou.</span></p>
       <div class="links"><a href="https://wrensilva.com" target="_blank" rel="noopener">wrensilva.com</a></div>
     </div>
   </article>
@@ -402,7 +538,8 @@ footer p{margin:0 0 .4rem;max-width:80ch}
   <div class="intro">
     <div><span class="co">GH Branding</span><span class="when"><span lang="en">Jul 2020 – Nov 2025 · 5 yrs 5 mos · Rio Grande do Sul, Brazil</span><span lang="pt">jul/2020 – nov/2025 · 5 anos e 5 meses · Rio Grande do Sul</span></span></div>
     <div>
-      <p><span lang="en">GH Brandtech is a Brazilian branding, growth and digital products agency with offices in Santa Rosa, Porto Alegre, São Paulo and San Francisco. I joined as an analyst, worked through every level of the growth team and ended as Growth Marketing Manager, leading a team of 30 across paid media, content and design. Each step below has one client case with published results.</span><span lang="pt">A GH Brandtech é uma agência brasileira de branding, growth e produtos digitais, com escritórios em Santa Rosa, Porto Alegre, São Paulo e San Francisco. Entrei como analista, passei por todos os níveis do time de growth e saí como Growth Marketing Manager, liderando um time de 30 pessoas entre mídia paga, conteúdo e design. Cada etapa abaixo tem um case de cliente com resultado publicado.</span></p>
+      <p class="scope"><span lang="en">GH Branding (GH Brandtech) is a Brazilian branding, growth and digital products agency with offices in Santa Rosa, Porto Alegre, São Paulo and San Francisco. I joined as an analyst and left as Growth Marketing Manager, leading a team of 30 across paid media, content and design.</span><span lang="pt">A GH Branding (GH Brandtech) é uma agência brasileira de branding, growth e produtos digitais, com escritórios em Santa Rosa, Porto Alegre, São Paulo e San Francisco. Entrei como analista e saí como Growth Marketing Manager, liderando um time de 30 pessoas entre mídia paga, conteúdo e design.</span></p>
+      <p><span lang="en">Each role below has one client case with published results.</span><span lang="pt">Cada cargo abaixo tem um case de cliente com resultado publicado.</span></p>
       <ul class="ladder">
         <li><span class="y"><span lang="en">May 2023 – Nov 2025</span><span lang="pt">mai/2023 – nov/2025</span></span><span><b>Growth Marketing Manager</b> · Cast Group</span></li>
         <li><span class="y"><span lang="en">Jun 2022 – May 2023</span><span lang="pt">jun/2022 – mai/2023</span></span><span><b>Performance Marketing Coordinator</b> · Santa Lolla</span></li>
@@ -423,8 +560,8 @@ footer p{margin:0 0 .4rem;max-width:80ch}
     </div>
     <div>
       <span class="rolechip">Growth Marketing Manager</span>
-      <h2><span lang="en">The first digital demand engine for a 2,500-person IT company</span><span lang="pt">O primeiro motor de demanda digital de uma empresa de TI com 2.500 pessoas</span></h2>
-      <p><span lang="en">Cast Group has 30+ years in SaaS and IT automation, 2,500 employees in 12 Brazilian cities and 450+ clients, most with annual revenue above R$ 300 million (Cielo, Vale, Gerdau, Banco do Brasil, Nubank). It partners with SAP, IBM and Microsoft. When GH took the account in May 2023, Cast had never run digital marketing for sales. The HubSpot portal was empty.</span><span lang="pt">A Cast Group tem mais de 30 anos em SaaS e automação de TI, 2.500 funcionários em 12 cidades do Brasil e mais de 450 clientes, a maioria com faturamento anual acima de R$ 300 milhões (Cielo, Vale, Gerdau, Banco do Brasil, Nubank). É parceira de SAP, IBM e Microsoft. Quando a GH assumiu a conta em maio de 2023, a Cast nunca tinha feito marketing digital voltado a vendas. O portal do HubSpot estava vazio.</span></p>
+      <h2><span lang="en">+292% in new proposal value for an IT company that had never sold through digital</span><span lang="pt">+292% no valor de novas propostas para uma empresa de TI que nunca tinha vendido pelo digital</span></h2>
+      <p><span lang="en">When GH took the account in May 2023, Cast Group had never run digital marketing for sales and its HubSpot portal was empty. The company has 30+ years in SaaS and IT automation, 2,500 employees in 12 Brazilian cities and 450+ clients, most with annual revenue above R$ 300 million (Cielo, Vale, Gerdau, Banco do Brasil, Nubank), and partners with SAP, IBM and Microsoft.</span><span lang="pt">Quando a GH assumiu a conta, em maio de 2023, a Cast Group nunca tinha feito marketing digital voltado a vendas e o portal do HubSpot estava vazio. A empresa tem mais de 30 anos em SaaS e automação de TI, 2.500 funcionários em 12 cidades do Brasil e mais de 450 clientes, a maioria com faturamento anual acima de R$ 300 milhões (Cielo, Vale, Gerdau, Banco do Brasil, Nubank), e é parceira de SAP, IBM e Microsoft.</span></p>
       <ul>
         <li><span lang="en"><b>One goal agreed with the client:</b> more meetings booked for Cast's SDRs, because the audience was narrow and highly qualified and raw lead volume would mislead.</span><span lang="pt"><b>Uma meta combinada com o cliente:</b> mais reuniões agendadas para os SDRs da Cast, porque o público era estreito e muito qualificado e volume bruto de lead enganaria.</span></li>
         <li><span lang="en"><b>Paid and organic acquisition built from zero</b>, with SEO as the long-term channel and HubSpot set up to score and route leads.</span><span lang="pt"><b>Aquisição paga e orgânica construída do zero</b>, com SEO como canal de longo prazo e o HubSpot configurado para pontuar e distribuir leads.</span></li>
@@ -448,8 +585,8 @@ footer p{margin:0 0 .4rem;max-width:80ch}
     </div>
     <div>
       <span class="rolechip">Performance Marketing Coordinator</span>
-      <h2><span lang="en">Turning a 7,000-item catalog into sales, with record Black Fridays</span><span lang="pt">Um catálogo de 7 mil itens virando venda, com Black Fridays recorde</span></h2>
-      <p><span lang="en">Santa Lolla is one of Brazil's largest footwear and accessories brands, with 20+ years in the market, five collections a year and more than 7,000 items always changing. From November 2022 I led the performance, content and design team that restructured its e-commerce strategy. Even in its weakest month the brand returned 24x on ad spend.</span><span lang="pt">A Santa Lolla é uma das maiores marcas de calçados e acessórios do Brasil, com mais de 20 anos de mercado, cinco coleções por ano e mais de 7 mil itens sempre mudando. A partir de novembro de 2022 liderei o time de performance, conteúdo e design que reestruturou a estratégia do e-commerce. Até no pior mês a marca teve retorno de 24x sobre o investimento.</span></p>
+      <h2><span lang="en">Revenue up 39.48% for a 7,000-item catalog that never stopped changing</span><span lang="pt">Receita 39,48% maior para um catálogo de 7 mil itens que nunca para de mudar</span></h2>
+      <p><span lang="en">Santa Lolla, one of Brazil's largest footwear and accessories brands with 20+ years in the market, launches five collections a year, so its 7,000+ items are always changing. From November 2022 I led the performance, content and design team that restructured its e-commerce strategy. Even in its weakest month the brand returned 24x on ad spend.</span><span lang="pt">A Santa Lolla, uma das maiores marcas de calçados e acessórios do Brasil, com mais de 20 anos de mercado, lança cinco coleções por ano, então os mais de 7 mil itens estão sempre mudando. A partir de novembro de 2022 liderei o time de performance, conteúdo e design que reestruturou a estratégia do e-commerce. Até no pior mês a marca teve retorno de 24x sobre o investimento.</span></p>
       <div class="stats">
         <div class="stat"><span class="n up">+52.05%</span><span class="k"><span lang="en">average monthly revenue</span><span lang="pt">receita média mensal</span></span></div>
         <div class="stat"><span class="n up">+69.77%</span><span class="k"><span lang="en">emails opened</span><span lang="pt">e-mails abertos</span></span></div>
@@ -479,8 +616,8 @@ footer p{margin:0 0 .4rem;max-width:80ch}
     </div>
     <div>
       <span class="rolechip">Senior Performance Marketing Specialist</span>
-      <h2><span lang="en">Making inbound the main source of new business, at the agreed cost per lead</span><span lang="pt">Inbound como principal fonte de novos negócios, no custo por lead combinado</span></h2>
-      <p><span lang="en">Falconi is one of Brazil's best-known management consultancies, and Mid is its line for mid-sized companies. The goal was to hit the new-business target through inbound alone, using audience intelligence and behaviour analysis to bring qualified leads within the set acquisition cost.</span><span lang="pt">A Falconi é uma das consultorias de gestão mais conhecidas do Brasil, e a Mid é a linha dela para empresas médias. A meta era bater o alvo de novos negócios só com inbound, usando inteligência de público e análise de comportamento para trazer leads qualificados dentro do custo de aquisição definido.</span></p>
+      <h2><span lang="en">+75% inbound business at 50x ROAS, inside the agreed cost per lead</span><span lang="pt">+75% em negócios via inbound com ROAS de 50x, dentro do custo por lead combinado</span></h2>
+      <p><span lang="en">Falconi is one of Brazil's best-known management consultancies. Its line for mid-sized companies, Mid, had to hit its new-business target through inbound alone and within a set acquisition cost. The work used audience intelligence and behaviour analysis to bring in qualified leads at that cost.</span><span lang="pt">A Falconi é uma das consultorias de gestão mais conhecidas do Brasil. A linha dela para empresas médias, a Mid, precisava bater a meta de novos negócios só com inbound e dentro de um custo de aquisição definido. O trabalho usou inteligência de público e análise de comportamento para trazer leads qualificados nesse custo.</span></p>
       <ul>
         <li><span lang="en"><b>Diagnosis first:</b> organic and paid traffic, and the commercial process, before any campaign.</span><span lang="pt"><b>Diagnóstico primeiro:</b> tráfego orgânico e pago, e o processo comercial, antes de qualquer campanha.</span></li>
         <li><span lang="en"><b>Campaigns per segment and persona:</b> an ad grid per persona, lookalike and interest audiences, keyword research per campaign, and messages written for each funnel stage.</span><span lang="pt"><b>Campanhas por segmento e persona:</b> grade de anúncios por persona, públicos lookalike e de interesse, pesquisa de palavra-chave por campanha e mensagens para cada etapa do funil.</span></li>
@@ -503,12 +640,11 @@ footer p{margin:0 0 .4rem;max-width:80ch}
     </div>
     <div>
       <span class="rolechip">Performance Marketing Analyst</span>
-      <h2><span lang="en">Demand for Latin America's largest data analytics company</span><span lang="pt">Demanda para a maior empresa de data analytics da América Latina</span></h2>
-      <p><span lang="en">Neoway sells data analytics and AI for marketing, compliance, fraud prevention and credit. It had two missions: be seen as the national leader in data intelligence, and feed the sales team through growth marketing. The work also covered Neoway Advisor, its 7th-edition customer awards and one of Brazil's largest data analytics events, with Daniel Kahneman on stage.</span><span lang="pt">A Neoway vende data analytics e IA para marketing, compliance, prevenção a fraude e crédito. Tinha duas missões: ser vista como líder nacional em inteligência de dados e abastecer o time comercial via growth marketing. O trabalho incluiu o Neoway Advisor, premiação de clientes na 7ª edição e um dos maiores eventos de data analytics do Brasil, com Daniel Kahneman no palco.</span></p>
+      <h2><span lang="en">3,000+ more leads a month for Latin America's largest data analytics company</span><span lang="pt">Mais de 3.000 leads a mais por mês para a maior empresa de data analytics da América Latina</span></h2>
+      <p><span lang="en">Neoway, which sells data analytics and AI for marketing, compliance, fraud prevention and credit, needed growth marketing to feed its sales team while it built its name as the national leader in data intelligence. The work also covered Neoway Advisor, its 7th-edition customer awards and one of Brazil's largest data analytics events, with Daniel Kahneman on stage.</span><span lang="pt">A Neoway, que vende data analytics e IA para marketing, compliance, prevenção a fraude e crédito, precisava de growth marketing para abastecer o time comercial enquanto firmava o nome de líder nacional em inteligência de dados. O trabalho incluiu o Neoway Advisor, premiação de clientes na 7ª edição e um dos maiores eventos de data analytics do Brasil, com Daniel Kahneman no palco.</span></p>
       <ul>
         <li><span lang="en"><b>Demand generation</b> through paid and organic traffic, with an omnichannel plan and digital prospecting for the sales team.</span><span lang="pt"><b>Geração de demanda</b> com tráfego pago e orgânico, plano omnichannel e prospecção digital para o time comercial.</span></li>
         <li><span lang="en"><b>Automation</b> to work every batch of leads, and <b>CRO</b> to keep conversion high.</span><span lang="pt"><b>Automação</b> para aproveitar cada safra de leads e <b>CRO</b> para manter a conversão alta.</span></li>
-        <li><span lang="en"><b>Result:</b> 3,000+ more leads a month.</span><span lang="pt"><b>Resultado:</b> mais de 3.000 leads a mais por mês.</span></li>
       </ul>
       <div class="links">
         <a href="https://ghbranding.com.br/case/neoway/" target="_blank" rel="noopener"><span lang="en">Case at GH</span><span lang="pt">Case na GH</span></a>
@@ -525,10 +661,20 @@ footer p{margin:0 0 .4rem;max-width:80ch}
     <span>Claude Code</span><span>Google Search Console</span><span>GA4</span><span>Google Tag Manager</span><span>Looker Studio</span><span>Ahrefs</span><span>Google Ads</span><span>Meta Ads</span><span>Pinterest Ads</span><span>Shopify App Store Ads</span><span>Shopify Partner</span><span>HubSpot</span><span>Klaviyo</span><span>Webflow</span><span>Shortcut</span><span>Buffer</span><span>Intercom</span>
   </div>
 </div>
+
+<div class="toolsrow bgrow" aria-label="Background">
+  <span class="co"><span lang="en">Background</span><span lang="pt">Formação</span></span>
+  <dl>
+    <dt><span lang="en">Education</span><span lang="pt">Formação</span></dt>
+    <dd>Unijuí · 2015–2021</dd>
+    <dt><span lang="en">Languages</span><span lang="pt">Idiomas</span></dt>
+    <dd><span lang="en">Portuguese (native) · English (advanced, my daily working language with a US team) · Spanish (limited) · Italian (elementary)</span><span lang="pt">Português (nativo) · inglês (avançado, minha língua de trabalho diária com um time dos EUA) · espanhol (limitado) · italiano (elementar)</span></dd>
+  </dl>
+</div>
 </main>
 
 <footer class="wrap">
-  <p><span lang="en">Ricardo Gottardo · Rio Grande do Sul, Brazil · remote</span><span lang="pt">Ricardo Gottardo · Rio Grande do Sul · remoto</span></p>
+  <p><span lang="en">Ricardo Gottardo · Rio Grande do Sul, Brazil · remote</span><span lang="pt">Ricardo Gottardo · Rio Grande do Sul, Brasil · remoto</span> · rgottardosr@gmail.com · <a href="https://www.linkedin.com/in/ricardo-gottardo/" target="_blank" rel="noopener">linkedin.com/in/ricardo-gottardo</a></p>
 </footer>
 
 <script>
@@ -574,8 +720,9 @@ footer p{margin:0 0 .4rem;max-width:80ch}
   });
   function fromHash(){
     var h=(location.hash||'').slice(1);
-    var map={smartrmail:'relay',salespop:'relay','ai-ops':'relay',tracking:'relay',fomo:'relay',rooftop:'relay',wrensilva:'mvr',cast:'gh','santa-lolla':'gh',falconi:'gh',neoway:'gh'};
+    var map={smartrmail:'relay',paid:'relay',salespop:'relay','ai-ops':'relay',tracking:'relay',fomo:'relay',rooftop:'relay',wrensilva:'mvr',cast:'gh','santa-lolla':'gh',falconi:'gh',neoway:'gh'};
     show(map[h]||h);
+    if(map[h]){var el=document.getElementById(h);if(el)requestAnimationFrame(function(){el.scrollIntoView({block:'start'})});}
   }
   window.addEventListener('hashchange',fromHash);
   fromHash();
