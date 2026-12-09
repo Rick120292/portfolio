@@ -105,7 +105,7 @@ h1{font-family:var(--f-display);font-weight:700;font-size:clamp(2.6rem,1.6rem + 
 /* ---------- tab bar ---------- */
 .tabbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--col-gap)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--col-gap)}
 .tab{min-width:0;background:transparent;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;padding:1rem 0 .85rem;cursor:pointer;text-align:left;color:var(--muted);font:inherit;transition:color .15s,border-color .15s}
 .tab .t{display:block;font-family:var(--f-display);font-weight:600;font-size:1.0625rem;color:inherit;line-height:1.25}
 .tab .t,.tab .d{text-wrap:balance}
@@ -158,6 +158,7 @@ h2{font-family:var(--f-display);font-weight:600;font-size:clamp(1.35rem,1.1rem +
 .links a{display:inline-flex;align-items:center;gap:.35rem;min-height:40px;font-size:.9375rem;font-weight:500;text-decoration:none;border:1px solid var(--line);background:var(--surface);padding:0 1rem;border-radius:999px;transition:border-color .15s}
 .links a::after{content:"↗";color:var(--gold-text);font-weight:600}
 .links a:hover{border-color:var(--gold)}
+.links a[data-goto]::after{content:"→"}
 
 .flow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.25rem 0 1.4rem;font-size:.9375rem;max-width:68ch}
 .flow .step{display:inline-flex;align-items:center;min-height:36px;background:var(--surface);border:1px solid var(--line);padding:0 .9rem;border-radius:999px;font-weight:500}
@@ -217,7 +218,8 @@ footer a{color:var(--fg)}
   .res .l{font-size:.9375rem}
   .tab{padding:.8rem 0 .7rem}
   .tab .t{font-size:.9375rem}
-  .tab .d{font-size:var(--label)}
+  .tab .d{display:none}
+  .tab .t{font-size:.875rem}
   .ladder li{grid-template-columns:minmax(0,1fr);row-gap:.15rem}
   .bgrow dl{grid-template-columns:minmax(0,1fr);gap:.15rem}
   .bgrow dd{margin-bottom:.75rem}
@@ -225,6 +227,190 @@ footer a{color:var(--fg)}
   .stat{padding:.8rem .85rem}
   .stat .n{font-size:1.2rem}
 }
+
+/* ---------- brief: what I do + how I work, one compact strip ---------- */
+.brief-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--col-gap);row-gap:1rem}
+.brief-row li{display:flex;flex-direction:column;gap:.25rem;padding-top:.75rem;border-top:2px solid var(--gold);font-size:.9375rem;line-height:1.45}
+.brief-row b{font-family:var(--f-display);font-weight:600;font-size:1rem}
+.brief-row span{color:var(--muted)}
+@media (max-width:860px){.brief-row{grid-template-columns:minmax(0,1fr)}}
+
+.brief{border-bottom:1px solid var(--line);padding-block:clamp(1.75rem,3.5vw,2.5rem)}
+.brief-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--col-gap);row-gap:1.75rem}
+.brief .sec-label{margin:0 0 .9rem}
+.brief-list{list-style:none;margin:0;padding:0}
+.brief-list li{display:grid;grid-template-columns:minmax(0,13.5rem) minmax(0,1fr);column-gap:1.25rem;padding:.55rem 0;border-bottom:1px solid var(--line);font-size:.9375rem;line-height:1.45}
+.brief-list li:last-child{border-bottom:0}
+.brief-list b{font-family:var(--f-display);font-weight:600;font-size:.95rem}
+.brief-list span{color:var(--muted)}
+.brief-list em{font-style:normal;font-family:var(--f-display);font-weight:700;color:var(--gold-text)}
+@media (max-width:1024px){.brief-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.brief-list li{grid-template-columns:minmax(0,1fr);row-gap:.1rem}}
+
+/* ---------- agent system: one animated flow per front ---------- */
+.sys{padding-block:0 3rem;scroll-margin-top:calc(var(--tabbar-h) + 16px)}
+.sys-head{display:grid;grid-template-columns:var(--fig) minmax(0,1fr);column-gap:var(--gap);row-gap:1rem;margin-bottom:2rem}
+.sys-head .sec-label{margin:.15rem 0 0}
+.sys-head p{margin:0 0 1rem;max-width:68ch}
+.sys-head .stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:0}
+.sys-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;margin-bottom:1rem}
+.sys-tracks{display:flex;flex-wrap:wrap;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.sys-tracks button{background:transparent;color:var(--muted);border:0;border-radius:999px;min-height:38px;padding:0 1.05rem;font:600 .9375rem/1 var(--f-body);cursor:pointer}
+.sys-tracks button:hover{color:var(--fg)}
+.sys-tracks button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.sys-ctrl{display:flex;gap:.5rem;align-items:center}
+.sys-ctrl button{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:38px;min-width:38px;padding:0 .9rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;font:600 .9375rem/1 var(--f-body);cursor:pointer}
+.sys-ctrl button:hover{border-color:var(--gold)}
+.sys-ctrl .play{background:var(--gold);border-color:var(--gold);color:#141D2E;min-width:7.5rem}
+.sys-ctrl svg{width:14px;height:14px;fill:currentColor}
+.sys-legend{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;margin:0 0 1rem;font-size:.8125rem;color:var(--muted)}
+.sys-legend span{display:inline-flex;align-items:center;gap:.45rem}
+.kd{display:inline-block;width:.75rem;height:.75rem;border-radius:3px;flex:none}
+.kd.routine{border:2px dashed var(--muted);border-radius:50%}
+.kd.agent{background:var(--fg)}
+.kd.me{background:var(--gold)}
+
+.sys-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:2.25rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem}
+.sys-rail{position:relative;display:flex;flex-direction:column;gap:.55rem;padding-left:3.4rem;min-width:0}
+.sys-track{position:absolute;left:2rem;top:1.4rem;bottom:1.4rem;width:3px;border-radius:3px;
+  background:repeating-linear-gradient(180deg,var(--line) 0 10px,transparent 10px 18px)}
+.sys-track::after{content:"";position:absolute;inset:0;border-radius:3px;
+  background:repeating-linear-gradient(180deg,var(--gold) 0 6px,transparent 6px 36px);opacity:.75;animation:sysflowv 1.6s linear infinite}
+@keyframes sysflowv{from{background-position:0 0}to{background-position:0 36px}}
+.node{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:.7rem;text-align:left;min-width:0;
+  padding:.6rem .8rem;background:var(--bg);border:1px solid var(--line);border-radius:12px;color:var(--fg);font:inherit;cursor:pointer;
+  transition:border-color .25s,transform .25s,box-shadow .25s,background .25s}
+.node:hover{border-color:var(--gold)}
+.node .n{display:inline-flex;align-items:center;justify-content:center;width:1.6rem;height:1.6rem;border-radius:50%;border:1.5px solid var(--line);
+  font:700 .75rem/1 var(--f-display);color:var(--muted);transition:all .25s}
+.node.routine .n{border-style:dashed;border-color:var(--muted)}
+.node .tt{min-width:0}
+.node .t{display:block;font-family:var(--f-display);font-weight:600;font-size:.95rem;line-height:1.25}
+.node .s{display:block;font-size:.78rem;line-height:1.35;color:var(--muted);margin-top:.1rem}
+.node .kind{display:inline-flex;align-items:center;gap:.35rem;font-size:.7rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.node.done .n{background:var(--fg);border-color:var(--fg);border-style:solid;color:var(--bg)}
+.node.on{border-color:var(--gold);transform:translateX(6px);box-shadow:0 10px 24px -14px rgba(20,29,46,.45)}
+.node.on .n{background:var(--gold);border-color:var(--gold);border-style:solid;color:#141D2E}
+.node.me{background:var(--gold-soft);border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
+.node.me .kind{color:var(--gold-text)}
+.node .lock{display:inline-block;width:1rem;height:1rem}
+.node .lock svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.node .lock .ok{display:none}
+.node.gate.passed .lock .ok{display:inline}
+.node.gate.passed .lock .shut{display:none}
+.node.gate.passed .kind{color:var(--up)}
+.node.gate.waiting .lock{animation:syspulse 1s ease-in-out infinite}
+@keyframes syspulse{50%{transform:scale(1.25)}}
+
+.token{position:absolute;z-index:3;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 0 6px color-mix(in srgb,var(--gold) 25%,transparent);transition:transform .8s cubic-bezier(.65,0,.35,1);pointer-events:none}
+.loop{position:absolute;z-index:0;left:.3rem;width:1.55rem;border:1.5px dashed var(--gold);border-right:0;border-radius:12px 0 0 12px;opacity:0;transition:opacity .3s;pointer-events:none}
+.loop::after{content:"";position:absolute;right:-2px;top:-6.5px;border:5px solid transparent;border-left:7px solid var(--gold);border-right:0}
+.loop.show{opacity:1}
+
+.sys-detail{align-self:start;padding:.25rem 0;min-width:0}
+.sys-detail .k{font-size:var(--label);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-text);margin:0 0 .4rem}
+.sys-detail h3{font-family:var(--f-display);font-weight:600;font-size:1.3rem;line-height:1.3;margin:0 0 .6rem}
+.sys-detail p{margin:0;max-width:60ch}
+.sys-detail .ret{display:none;margin-top:.9rem;padding:.6rem .85rem;border-radius:10px;border:1px dashed var(--gold);font-size:.875rem}
+.sys-detail .ret.show{display:block}
+.sys-detail .grp{margin-top:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chips span{display:inline-flex;align-items:center;min-height:28px;padding:0 .65rem;border-radius:8px;font-size:.8125rem;border:1px solid var(--line);background:var(--bg)}
+.chips.who span{font-family:ui-monospace,"SF Mono",Consolas,monospace;font-size:.78rem;border-color:var(--fg);background:var(--bg)}
+.chips.who span.me{font-family:var(--f-body);font-weight:700;background:var(--gold);border-color:var(--gold);color:#141D2E}
+.chips.who span.rt{font-family:var(--f-body);border-style:dashed;border-color:var(--muted);background:transparent}
+.sys-fade{animation:sysin .35s ease}
+@keyframes sysin{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+.sys-base{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,1fr));gap:.75rem;margin-top:1rem}
+.sys-base > div{border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;background:var(--surface);font-size:.875rem;line-height:1.5}
+.sys-base b{display:flex;align-items:center;gap:.45rem;font-family:var(--f-display);font-size:.9375rem;margin-bottom:.3rem}
+.sys-base .dot{width:.65rem;height:.65rem;border-radius:50%;flex:none}
+.sys-base .mem{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.sys-base .mem span{opacity:.85}
+
+@media (max-width:860px){
+  .sys-head{grid-template-columns:minmax(0,1fr)}
+  .sys-head .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sys-stage{grid-template-columns:minmax(0,1fr);padding:1rem}
+  .sys-rail{padding-left:2.9rem}
+  .sys-track{left:1.65rem}
+  .node .kind .kl{display:none}
+  .sys-detail{position:static;margin:.2rem 0 .5rem;padding:1rem;border:1px solid var(--gold);border-radius:12px;background:var(--bg)}
+  .sys-base{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:560px){.sys-head .stats{grid-template-columns:minmax(0,1fr);gap:.5rem}.sys-head .stat{display:flex;align-items:baseline;gap:.75rem;padding:.6rem .9rem}.sys-head .stat .k{margin:0}
+  .sys-bar{flex-direction:column;align-items:stretch}.sys-tracks{border-radius:16px}.sys-tracks button{flex:1 1 45%;padding:0 .5rem}.sys-ctrl{justify-content:space-between}.sys-ctrl .play{flex:1}}
+@media (prefers-reduced-motion:reduce){.sys-track::after{display:none}.token{transition:none}}
+
+.node.branch{background:transparent;border-style:dashed;border-color:var(--gold)}
+.node.branch .n{border-style:dashed;border-color:var(--gold)}
+.node.branch .kind{color:var(--gold-text)}
+.node.hint{box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 30%,transparent)}
+.kd.branch{border:2px dashed var(--gold)}
+/* ---------- agent system v2: tighter head, richer motion ---------- */
+.sys-head{display:block;margin-bottom:1.5rem}
+.sys-head .sec-label{margin:0 0 .5rem}
+.sys-head h2{max-width:none;font-size:clamp(1.5rem,1.15rem + 1.3vw,2.1rem);margin-bottom:.4rem}
+.sys-head .lead{color:var(--muted);margin:0 0 1.25rem;max-width:70ch}
+.sys-head .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;max-width:none;margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+.sys-head .stat{border:0;border-radius:0;background:transparent;padding:1rem 1.25rem;border-left:1px solid var(--line)}
+.sys-head .stat:first-child{border-left:0}
+.sys-head .stat .n{font-size:clamp(1.6rem,1.2rem + 1.2vw,2.1rem);color:var(--gold-text);letter-spacing:-.02em}
+.sys-head .stat .k{font-size:.8125rem}
+
+.sys-tracks button .c{display:inline-flex;align-items:center;justify-content:center;min-width:1.35rem;height:1.2rem;margin-left:.35rem;padding:0 .3rem;border-radius:999px;font-size:.6875rem;font-weight:700;background:var(--line);color:var(--muted);vertical-align:1px}
+.sys-tracks button[aria-pressed="true"] .c{background:var(--gold);color:#141D2E}
+
+.sys-stage{position:relative;overflow:hidden;isolation:isolate;
+  background:
+    radial-gradient(60% 50% at 0% 0%,color-mix(in srgb,var(--gold) 10%,transparent),transparent 70%),
+    radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--muted) 22%,transparent) 1px,transparent 0) 0 0/18px 18px,
+    var(--surface)}
+
+/* nodes: icon per kind, staggered entrance, dwell bar */
+.node{overflow:hidden}
+.node .kind svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.node.enter{animation:nodein .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes nodein{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+.node .bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--gold);transform-origin:left;transform:scaleX(0);opacity:0}
+.node.on.run .bar{opacity:1;animation:dwell var(--dwell,3800ms) linear forwards}
+@keyframes dwell{to{transform:scaleX(1)}}
+.node.on{box-shadow:0 14px 30px -18px rgba(221,171,44,.55),0 0 0 1px var(--gold)}
+.node.done:not(.on){opacity:.82}
+
+/* token: pulse ring and a comet tail along the track */
+.token{background:radial-gradient(circle at 35% 35%,#FFE7A3,var(--gold) 60%)}
+.token::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--gold);opacity:0;animation:ring 1.8s ease-out infinite}
+.token::after{content:"";position:absolute;left:50%;bottom:50%;width:3px;height:46px;margin-left:-1.5px;border-radius:3px;
+  background:linear-gradient(to top,var(--gold),transparent);opacity:.0;transition:opacity .3s}
+.token.moving::after{opacity:.9}
+@keyframes ring{0%{transform:scale(.7);opacity:.8}100%{transform:scale(1.9);opacity:0}}
+
+/* detail: big counter + progress */
+.sys-detail .head{display:flex;align-items:baseline;gap:.75rem;margin-bottom:.35rem}
+.sys-detail .count{font-family:var(--f-display);font-weight:700;font-size:2.4rem;line-height:1;letter-spacing:-.03em;color:var(--gold-text);font-variant-numeric:tabular-nums}
+.sys-detail .count small{font-size:1rem;color:var(--muted);font-weight:600;letter-spacing:0}
+.sys-detail .step-k{margin:0}
+.sys-detail .prog{height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin:.6rem 0 1.1rem}
+.sys-detail .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#F3CF6B);border-radius:4px;transition:width .6s cubic-bezier(.65,0,.35,1)}
+.chips.who span{gap:.35rem}
+.chips.who span::before{content:"";width:.45rem;height:.45rem;border-radius:2px;background:var(--fg);flex:none}
+.chips.who span.me::before{background:#141D2E;border-radius:50%}
+.chips.who span.rt::before{background:transparent;border:1.5px dashed var(--muted);border-radius:50%}
+
+@media (max-width:860px){
+  .sys-head .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sys-head .stat:nth-child(3){border-left:0}
+  .sys-head .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .sys-detail .count{font-size:1.9rem}
+}
+@media (max-width:560px){
+  .sys-head .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sys-head .stat{display:block;padding:.8rem .9rem}
+}
+@media (prefers-reduced-motion:reduce){.token::before,.token::after{display:none}.node.enter{animation:none}}
 
 @media (prefers-reduced-motion:no-preference){.panel{animation:fade .25s ease}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
@@ -274,42 +460,20 @@ footer a{color:var(--fg)}
   </div>
 </header>
 
-<section class="strip" aria-label="What I do">
-  <div class="wrap">
-    <p class="sec-label"><span lang="en">What I do</span><span lang="pt">O que eu faço</span></p>
-    <div class="grid3">
-      <div>
-        <h3><span lang="en">Build demand where none exists</span><span lang="pt">Construo demanda onde ela não existe</span></h3>
-        <p><span lang="en">Cast Group, a 2,500-person IT company, had never run digital marketing for sales and its HubSpot was empty when I took the account. I built paid and organic acquisition from scratch.</span><span lang="pt">A Cast Group, empresa de TI com 2.500 pessoas, nunca tinha feito marketing digital para vendas e o HubSpot estava vazio quando assumi a conta. Construí a aquisição paga e orgânica do zero.</span></p>
-        <span class="proof"><span lang="en">+292% new proposal value</span><span lang="pt">+292% no valor de novas propostas</span></span>
-      </div>
-      <div>
-        <h3><span lang="en">Read CAC by channel, then cut it</span><span lang="pt">Leio o CAC por canal e corto onde dá</span></h3>
-        <p><span lang="en">At Relay I put three brands on one GA4 and GTM standard and passed UTMs into the app, so acquisition cost reads channel by channel. Restructuring SmartrMail's Shopify App Store ads then cut its cost per install in three days.</span><span lang="pt">Na Relay coloquei três marcas num padrão único de GA4 e GTM e levei as UTMs para dentro do app, para o custo de aquisição ser lido canal a canal. Depois, a reestruturação dos anúncios da SmartrMail na Shopify App Store cortou o custo por install em três dias.</span></p>
-        <span class="proof"><span lang="en">−89% SmartrMail cost per install</span><span lang="pt">−89% no custo por install da SmartrMail</span></span>
-      </div>
-      <div>
-        <h3><span lang="en">Run marketing with AI agents</span><span lang="pt">Toco o marketing com agentes de IA</span></h3>
-        <p><span lang="en">The weekly SEO, blog, social, newsletter and reporting for three brands is drafted, pulled and checked by 19 agents I built in Claude Code, which publish nothing until I approve it.</span><span lang="pt">O SEO, o blog, o social, a newsletter e os relatórios semanais de três marcas são rascunhados, levantados e checados por 19 agentes que construí no Claude Code, que não publicam nada até eu aprovar.</span></p>
-        <span class="proof"><span lang="en">0 → 41 social pieces planned for December</span><span lang="pt">0 → 41 peças de social planejadas para dezembro</span></span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="strip" aria-label="How I work">
+<section class="brief" aria-label="How I work">
   <div class="wrap">
     <p class="sec-label"><span lang="en">How I work</span><span lang="pt">Como eu trabalho</span></p>
-    <ul class="how">
-      <li><b><span lang="en">Goals tied to buyers</span><span lang="pt">Meta amarrada ao comprador</span></b><span><span lang="en">At Cast the goal was meetings booked for the SDRs, because with a narrow, qualified audience raw lead volume would have misled the team. At SmartrMail the SEO goal counts only searches with a US CPC above $1.</span><span lang="pt">Na Cast a meta era reunião agendada para os SDRs, porque, com um público estreito e qualificado, volume bruto de lead enganaria o time. Na SmartrMail a meta de SEO conta só buscas com CPC acima de US$ 1 nos EUA.</span></span></li>
-      <li><b><span lang="en">Credit shared honestly</span><span lang="pt">Crédito dividido com honestidade</span></b><span><span lang="en">When Sales Pop installs rose 21%, the same weeks also brought a new price and a Built for Shopify badge, so I report the lift as shared with product.</span><span lang="pt">Quando os installs da Sales Pop subiram 21%, as mesmas semanas trouxeram preço novo e o selo Built for Shopify, então reporto a alta como dividida com o produto.</span></span></li>
-      <li><b><span lang="en">AI drafts, a person signs</span><span lang="pt">A IA rascunha, uma pessoa assina</span></b><span><span lang="en">Every blog post goes through a reviewer agent that didn't write it, before an approval click that only my login can record.</span><span lang="pt">Todo post de blog passa por um agente revisor que não o escreveu, antes de um clique de aprovação que só o meu login registra.</span></span></li>
+    <ul class="brief-row">
+      <li><b><span lang="en">Goals tied to buyers</span><span lang="pt">Meta amarrada ao comprador</span></b><span><span lang="en">Meetings booked, not raw leads. SEO counts only searches with a US CPC above $1.</span><span lang="pt">Reunião agendada, não lead bruto. SEO conta só busca com CPC acima de US$ 1 nos EUA.</span></span></li>
+      <li><b><span lang="en">Credit shared honestly</span><span lang="pt">Crédito dividido com honestidade</span></b><span><span lang="en">When a lift also had product changes behind it, I report it as shared.</span><span lang="pt">Quando uma alta também teve mudança de produto por trás, reporto como dividida.</span></span></li>
+      <li><b><span lang="en">AI drafts, I sign</span><span lang="pt">A IA rascunha, eu assino</span></b><span><span lang="en">An agent that didn't write it reviews; only my click approves.</span><span lang="pt">Um agente que não escreveu revisa; só o meu clique aprova.</span></span></li>
     </ul>
   </div>
 </section>
 
 <nav class="tabbar" aria-label="Experience">
   <div class="wrap tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-agents" aria-controls="agents" data-tab="agents" type="button"><span class="t"><span lang="en">AI agent system</span><span lang="pt">Sistema de agentes</span></span><span class="d"><span lang="en">7 flows · built at Relay</span><span lang="pt">7 fluxos · feito na Relay</span></span></button>
     <button class="tab" role="tab" id="tab-relay" aria-controls="relay" data-tab="relay" type="button"><span class="t">Relay Commerce</span><span class="d"><span lang="en">Mar 2026 – now</span><span lang="pt">mar/2026 – hoje</span></span></button>
     <button class="tab" role="tab" id="tab-mvr" aria-controls="mvr" data-tab="mvr" type="button"><span class="t">MVR Digital</span><span class="d"><span lang="en">Dec 2025 – Feb 2026</span><span lang="pt">dez/2025 – fev/2026</span></span></button>
     <button class="tab" role="tab" id="tab-gh" aria-controls="gh" data-tab="gh" type="button"><span class="t">GH Branding</span><span class="d"><span lang="en">Jul 2020 – Nov 2025</span><span lang="pt">jul/2020 – nov/2025</span></span></button>
@@ -318,8 +482,72 @@ footer a{color:var(--fg)}
 
 <main class="wrap">
 
+<!-- ================= AGENTS ================= -->
+<section class="panel" id="agents" role="tabpanel" aria-labelledby="tab-agents">
+  <section class="sys" id="ai-system" aria-labelledby="sys-title">
+    <div class="sys-head">
+      <p class="sec-label"><span lang="en">Inside the agent system</span><span lang="pt">Por dentro do sistema de agentes</span></p>
+      <h2 id="sys-title"><span lang="en">How work moves through 19 agents, and where I decide</span><span lang="pt">Como o trabalho anda por 19 agentes, e onde eu decido</span></h2>
+      <p class="lead"><span lang="en">Pick a flow and press play. Gold steps are mine; click any step to read it.</span><span lang="pt">Escolha um fluxo e aperte play. As etapas douradas são minhas; clique em qualquer etapa para ler.</span></p>
+      <div class="stats">
+          <div class="stat"><span class="n">19</span><span class="k"><span lang="en">specialist agents</span><span lang="pt">agentes especialistas</span></span></div>
+          <div class="stat"><span class="n">130+</span><span class="k"><span lang="en">skills the agents use, 13 of them written by us</span><span lang="pt">skills que os agentes usam, 13 escritas por nós</span></span></div>
+          <div class="stat"><span class="n">7</span><span class="k"><span lang="en">flows, each with its own path</span><span lang="pt">fluxos, cada um com o seu caminho</span></span></div>
+          <div class="stat"><span class="n">1</span><span class="k"><span lang="en">person who approves what ships</span><span lang="pt">pessoa que aprova o que sai</span></span></div>
+        </div>
+    </div>
+
+    <div class="sys-bar">
+      <div class="sys-tracks" role="group" aria-label="Flow">
+        <button type="button" data-track="seo" aria-pressed="true">SEO</button>
+        <button type="button" data-track="blog" aria-pressed="false">Blog</button>
+        <button type="button" data-track="social" aria-pressed="false">Social</button>
+        <button type="button" data-track="news" aria-pressed="false">News</button>
+        <button type="button" data-track="site" aria-pressed="false"><span lang="en">Site pages</span><span lang="pt">Site e páginas</span></button>
+        <button type="button" data-track="paid" aria-pressed="false"><span lang="en">Paid media</span><span lang="pt">Mídia paga</span></button>
+        <button type="button" data-track="ops" aria-pressed="false"><span lang="en">Cards &amp; operations</span><span lang="pt">Cards e operação</span></button>
+      </div>
+      <div class="sys-ctrl">
+        <button type="button" class="prev" aria-label="Previous step"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M11 2 4 8l7 6z"/></svg></button>
+        <button type="button" class="play" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2v12l10-6z"/></svg><span class="pl"></span></button>
+        <button type="button" class="next" aria-label="Next step"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5 2 7 6-7 6z"/></svg></button>
+      </div>
+    </div>
+    <div class="sys-legend" aria-hidden="true">
+      <span><i class="kd routine"></i><span lang="en">Scheduled routine</span><span lang="pt">Rotina agendada</span></span>
+      <span><i class="kd agent"></i><span lang="en">Agent</span><span lang="pt">Agente</span></span>
+      <span><i class="kd me"></i><span lang="en">Me: decision or action</span><span lang="pt">Eu: decisão ou ação</span></span>
+      <span><i class="kd branch"></i><span lang="en">Only if I ask for changes</span><span lang="pt">Só se eu pedir ajuste</span></span>
+    </div>
+
+    <div class="sys-stage">
+      <div class="sys-rail">
+        <div class="sys-track" aria-hidden="true"></div>
+        <span class="token" aria-hidden="true"></span>
+        <span class="loop" aria-hidden="true"></span>
+      </div>
+      <div class="sys-detail" aria-live="polite">
+        <div class="head"><span class="count"></span><p class="k step-k"></p></div>
+        <div class="prog"><i></i></div>
+        <h3 class="step-t"></h3>
+        <p class="step-p"></p>
+        <p class="ret"></p>
+        <div class="grp"><p class="k who-k"></p><div class="chips who"></div></div>
+        <div class="grp"><p class="k tools-k"></p><div class="chips tools-c"></div></div>
+      </div>
+    </div>
+
+    <div class="sys-base">
+      <div class="mem"><b><span lang="en">Shared memory</span><span lang="pt">Memória comum</span></b><span><span lang="en">Every agent reads it before working: account IDs, traps already paid for, each brand's voice, and the rejected drafts with the reason I gave.</span><span lang="pt">Todo agente lê antes de trabalhar: IDs das contas, armadilhas já pagas, o tom de cada marca e os rascunhos recusados com o motivo que eu dei.</span></span></div>
+      <div><b><span class="dot" style="background:#2E9E5B"></span><span lang="en">Does alone</span><span lang="pt">Faz sozinho</span></b><span lang="en">Read any data, analyse, draft, stage, open and update cards, fix what breaks.</span><span lang="pt">Lê qualquer dado, analisa, rascunha, grava em staging, abre e atualiza cards, conserta o que quebra.</span></div>
+      <div><b><span class="dot" style="background:var(--gold)"></span><span lang="en">Stops and asks</span><span lang="pt">Para e pergunta</span></b><span lang="en">Prepares everything, then stops before the trigger and sends me a recommendation.</span><span lang="pt">Prepara tudo, para antes do gatilho e me manda uma recomendação.</span></div>
+      <div><b><span class="dot" style="background:#C8443A"></span><span lang="en">Never</span><span lang="pt">Nunca</span></b><span lang="en">Publish, turn on or pause a campaign, touch a budget or change a live redirect without my OK. Invent a number.</span><span lang="pt">Publica, liga ou pausa campanha, mexe em verba ou altera redirect no ar sem o meu ok. Inventa número.</span></div>
+    </div>
+  </section>
+</section>
+
 <!-- ================= RELAY ================= -->
-<section class="panel" id="relay" role="tabpanel" aria-labelledby="tab-relay">
+<section class="panel" id="relay" role="tabpanel" aria-labelledby="tab-relay" hidden>
   <div class="intro">
     <div><span class="co">Relay Commerce</span><span class="when"><span lang="en">Growth Marketing Manager · Mar 2026 – now · Remote, US company</span><span lang="pt">Growth Marketing Manager · mar/2026 – hoje · remoto, empresa dos EUA</span></span></div>
     <div>
@@ -450,8 +678,10 @@ footer a{color:var(--fg)}
         <li><span lang="en"><b>Approval only a human can give.</b> Agents once quoted an approval phrase and four cards looked approved. A check stopped publishing before anything went out, and approval became a click in a panel that only my login records.</span><span lang="pt"><b>Aprovação que só um humano dá.</b> Uma vez agentes citaram uma frase de aprovação e quatro cards pareceram aprovados. Uma checagem parou a publicação antes de qualquer coisa sair, e a aprovação virou um clique num painel que só o meu login registra.</span></li>
         <li><span lang="en"><b>Hard limits.</b> Agents never change redirects or the sitemap, delete data or publish a whole site. A card reaches Done only with proof the agent checked itself, such as a live page.</span><span lang="pt"><b>Limites fixos.</b> Agentes nunca mexem em redirect ou sitemap, não apagam dados nem publicam o site inteiro. Um card só vai para Done com prova que o agente conferiu, como uma página no ar.</span></li>
       </ul>
+      <div class="links"><a href="#agents" data-goto="agents"><span lang="en">See how the system works, step by step</span><span lang="pt">Veja como o sistema funciona, passo a passo</span></a></div>
     </div>
   </article>
+
 
   <article class="case" id="tracking">
     <div class="fig">
@@ -696,7 +926,7 @@ footer a{color:var(--fg)}
   var tabs=[].slice.call(document.querySelectorAll('.tab'));
   var ids=tabs.map(function(t){return t.dataset.tab});
   function show(id,focus){
-    if(ids.indexOf(id)<0) id='relay';
+    if(ids.indexOf(id)<0) id='agents';
     tabs.forEach(function(t){
       var on=t.dataset.tab===id;
       t.setAttribute('aria-selected',on?'true':'false');
@@ -722,12 +952,365 @@ footer a{color:var(--fg)}
   });
   function fromHash(){
     var h=(location.hash||'').slice(1);
-    var map={smartrmail:'relay',paid:'relay',salespop:'relay','ai-ops':'relay',tracking:'relay',fomo:'relay',rooftop:'relay',wrensilva:'mvr',cast:'gh','santa-lolla':'gh',falconi:'gh',neoway:'gh'};
+    var map={smartrmail:'relay',paid:'relay',salespop:'relay','ai-ops':'relay','ai-system':'agents',tracking:'relay',fomo:'relay',rooftop:'relay',wrensilva:'mvr',cast:'gh','santa-lolla':'gh',falconi:'gh',neoway:'gh'};
     show(map[h]||h);
     if(map[h]){var el=document.getElementById(h);if(el)requestAnimationFrame(function(){el.scrollIntoView({block:'start'})});}
   }
+  document.querySelectorAll('[data-goto]').forEach(function(a){a.addEventListener('click',function(e){
+    e.preventDefault(); var t=document.getElementById('tab-'+a.dataset.goto); if(!t) return; t.click();
+    var bar=document.querySelector('.tabbar'); window.scrollTo({top:bar.offsetTop,behavior:'smooth'});
+  })});
   window.addEventListener('hashchange',fromHash);
   fromHash();
+})();
+</script>
+
+<script>
+/* Agent system: one animated, self-explaining flow per front. Text lives here in EN and PT. */
+(function(){
+  var sec=document.getElementById('ai-system'); if(!sec) return;
+  var root=document.documentElement;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ME={en:'Me',pt:'Eu'}, RT={en:'scheduled routine',pt:'rotina agendada'}, OWNER={en:'owner agent',pt:'agente dono'};
+  var PANEL={en:'Approval panel',pt:'Painel de aprovação'};
+  var KIND={routine:{en:'Routine',pt:'Rotina'},agent:{en:'Agent',pt:'Agente'},me:{en:'Me',pt:'Eu'},branch:{en:'If changes',pt:'Se ajuste'}};
+  var UI={
+    en:{step:'Step',of:'of',who:'Who does it',tools:'Works in',play:'Play',pause:'Pause',again:'Play again',
+        waiting:'waiting for my click',approved:'approved',back:'If I ask for changes: back to step',via:'If I ask for changes: step',via2:'saves my reason, then the work goes back to step',bback:'Then the work goes back to step',bnote:'with my note',cycle:'Then the cycle restarts at step'},
+    pt:{step:'Etapa',of:'de',who:'Quem faz',tools:'Onde trabalha',play:'Play',pause:'Pausar',again:'Ver de novo',
+        waiting:'esperando meu clique',approved:'aprovado',back:'Se eu pedir ajuste: volta para a etapa',via:'Se eu pedir ajuste: a etapa',via2:'salva o meu motivo e o trabalho volta para a etapa',bback:'Depois o trabalho volta para a etapa',bnote:'com a minha nota',cycle:'Depois o ciclo recomeça na etapa'}
+  };
+  function S(kind,t,s,p,who,tools,extra){var o={kind:kind,t:t,s:s,p:p,who:who,tools:tools};for(var k in extra)o[k]=extra[k];return o}
+  var LOG={en:'Rejected-drafts log',pt:'Registro de recusas'};
+  function LEARN(back){return S('branch',{en:'If I say no, it becomes a lesson',pt:'Se eu recuso, vira aprendizado'},{en:'My reason, saved word for word',pt:'O meu motivo, salvo palavra por palavra'},
+    {en:'When I ask for changes or archive a piece, the queue saves my reason word for word, with the rejected version, before anything is redone. The agent that redoes it notes what changed. Every agent that writes, designs or reviews reads the ten newest entries before it works, and a reason that shows up twice becomes a proposed rule for that brand.',pt:'Quando eu peço ajuste ou arquivo uma peça, a fila salva o meu motivo palavra por palavra, com a versão recusada, antes de qualquer coisa ser refeita. O agente que refaz anota o que mudou. Todo agente que escreve, desenha ou revisa lê as dez entradas mais novas antes de trabalhar, e um motivo que aparece duas vezes vira uma regra proposta para a marca.'},
+    [RT,OWNER],[LOG],{branch:true,back:back})}
+
+  var TRACKS={
+    blog:{cycle:0,cycleNote:{en:'From here, Friday’s read measures the new post.',pt:'Daqui em diante, a leitura de sexta mede o post novo.'},steps:[
+      S('routine',{en:'Weekly read',pt:'Leitura semanal'},{en:'Search Console, GA4, Ahrefs',pt:'Search Console, GA4, Ahrefs'},
+        {en:'Every Friday the SEO routine reads each brand’s search data and sends me a one-page summary. It flags posts losing clicks and posts just outside the top 10, picks posts to refresh every two weeks, and closes each month with a balance of what the blogs learned.',pt:'Toda sexta a rotina de SEO lê os dados de busca de cada marca e me manda um resumo de uma página. Aponta posts perdendo cliques e posts logo fora do top 10, escolhe posts para atualizar a cada duas semanas e fecha cada mês com um balanço do que os blogs aprenderam.'},
+        [RT,'seo-analyst'],['Search Console','GA4','Ahrefs']),
+      S('agent',{en:'Month’s calendar',pt:'Calendário do mês'},{en:'Pain first, keyword with real volume',pt:'Dor primeiro, keyword com volume real'},
+        {en:'The content strategist plans the month from merchant pains. Every topic needs a keyword with real search volume and difficulty under 40, and every post lists the social pieces it will feed.',pt:'O estrategista de conteúdo planeja o mês a partir das dores do lojista. Todo tema precisa de keyword com volume de busca real e dificuldade abaixo de 40, e todo post diz quais peças de social vai gerar.'},
+        ['content-strategist'],['Ahrefs']),
+      S('me',{en:'I approve the calendar',pt:'Aprovo o calendário'},{en:'A conversation, not a yes or no',pt:'Uma conversa, não um sim ou não'},
+        {en:'I go through the calendar item by item. I can comment, ask for changes or edit it directly, and my edits carry over to every new version.',pt:'Passo pelo calendário item a item. Posso comentar, pedir ajuste ou editar direto, e as minhas edições valem em toda versão nova.'},
+        [ME],[{en:'Interactive calendar',pt:'Calendário interativo'}]),
+      S('agent',{en:'A card with an owner',pt:'Card com dono'},{en:'The PM opens it and dispatches the agent',pt:'A PM abre e já aciona o agente'},
+        {en:'The project manager opens one card per post: the post date in the title, a production deadline one working day earlier, and the agent that owns it. Opening the card sets that agent to work.',pt:'A gerente de projeto abre um card por post: a data de postagem no título, o prazo de produção um dia útil antes e o agente dono. Abrir o card já coloca esse agente para trabalhar.'},
+        ['project-manager'],['Shortcut']),
+      S('agent',{en:'Brief',pt:'Brief'},{en:'Query, intent, cost per click',pt:'Busca, intenção, custo por clique'},
+        {en:'The SEO agent writes the brief: the target query and its US cost per click, the search intent, and what the top results already cover.',pt:'O agente de SEO escreve o brief: a busca-alvo e o custo por clique dela nos EUA, a intenção de busca e o que os primeiros resultados já cobrem.'},
+        ['seo-analyst'],['Ahrefs','Search Console']),
+      S('agent',{en:'Draft, one day early',pt:'Rascunho, um dia antes'},{en:'Written with the /copy skill',pt:'Escrito com a skill /copy'},
+        {en:'At least one working day before the post date, the writer first reads the brand’s ten newest rejected drafts and why I turned them down. Then it drafts with the /copy skill: separate writers, a grammar check against human writing and a cold editor. It opens with the merchant’s problem and uses only claims with a dated source.',pt:'Pelo menos um dia útil antes da postagem, o redator lê primeiro os dez rascunhos recusados mais novos da marca e por que eu recusei. Depois escreve com a skill /copy: redatores separados, uma checagem de gramática contra escrita humana e um editor frio. Abre pelo problema do lojista e só usa afirmação com fonte datada.'},
+        ['content-producer'],[{en:'/copy skill',pt:'skill /copy'},{en:'Brand voice profiles',pt:'Perfis de tom de voz'},{en:'Rejected-drafts log',pt:'Registro de recusas'}]),
+      S('agent',{en:'Independent QA',pt:'QA independente'},{en:'An agent that didn’t write it',pt:'Um agente que não escreveu'},
+        {en:'blog-qa is mandatory and never wrote the post. It checks claims, intent, links and structure, fixes whatever blocks the post, and asks the designer agent for two cover options.',pt:'O blog-qa é obrigatório e nunca escreveu o post. Confere afirmações, intenção, links e estrutura, corrige o que trava e pede duas opções de capa ao agente de design.'},
+        ['blog-qa','social-media-designer'],[{en:'Staging',pt:'Staging'}]),
+      S('me',{en:'My approval',pt:'Minha aprovação'},{en:'One click, only my login',pt:'Um clique, só o meu login'},
+        {en:'The final version and its cover land in my panel. I approve, ask for changes or archive. A later change to the text or the cover needs my click again.',pt:'A versão final e a capa chegam no meu painel. Eu aprovo, peço ajuste ou arquivo. Mudança depois no texto ou na capa precisa do meu clique de novo.'},
+        [ME],[PANEL],{gate:true,back:5,via:8}),
+      LEARN(5,{en:'the writer',pt:'o redator'}),
+      S('agent',{en:'Publish on the date',pt:'Publica na data'},{en:'Exactly the approved version',pt:'Exatamente a versão aprovada'},
+        {en:'A queue checks every 15 minutes. On the post date the publisher pushes the approved version to Webflow, checks the live page, marks the planner green, closes the card with the live URL as proof and sends me the link.',pt:'Uma fila confere de 15 em 15 minutos. Na data do post, o publicador sobe a versão aprovada no Webflow, confere a página no ar, pinta o planner de verde, fecha o card com a URL no ar como prova e me manda o link.'},
+        ['blog-publisher','project-manager'],['Webflow','Shortcut','Slack']),
+      S('routine',{en:'Indexed?',pt:'Indexou?'},{en:'Checked the next working day',pt:'Conferido no dia útil seguinte'},
+        {en:'The next working day a read-only check asks Search Console whether Google has indexed the new URL, and logs the answer with the post.',pt:'No dia útil seguinte uma checagem só de leitura pergunta ao Search Console se o Google indexou a URL nova e registra a resposta junto do post.'},
+        [RT],['Search Console'])
+    ]},
+    social:{cycle:0,cycleNote:{en:'Next month starts from that brief.',pt:'O mês seguinte começa desse brief.'},steps:[
+      S('routine',{en:'Trend radar',pt:'Radar de trends'},{en:'Trends, competitors, past results',pt:'Trends, concorrentes, resultados'},
+        {en:'Every Monday a research agent redoes the competitor and market-trend research for the three brands, each trend with a source and a date. Twice a day Rooftop, an internal app I built, collects how each brand’s posts are performing.',pt:'Toda segunda um agente de pesquisa refaz a pesquisa de concorrentes e de tendências de mercado das três marcas, cada trend com fonte e data. Duas vezes por dia o Rooftop, um app interno que construí, junta como estão indo os posts de cada marca.'},
+        [RT,'trend-researcher'],['Rooftop','Buffer','Meta','GA4']),
+      S('agent',{en:'Month’s calendar',pt:'Calendário do mês'},{en:'Built from the blog posts',pt:'Feito a partir dos posts de blog'},
+        {en:'In the last week of the month the social planner builds the next one from the blog: each post is a pillar that becomes smaller pieces per network, two per brand per week. The copy goes through the /copy skill.',pt:'Na última semana do mês o planejador de social monta o mês seguinte a partir do blog: cada post é um pilar que vira peças menores por rede, duas por marca por semana. A copy passa pela skill /copy.'},
+        ['social-media-planner'],[{en:'/copy skill',pt:'skill /copy'}]),
+      S('agent',{en:'Calendar QA',pt:'QA do calendário'},{en:'Strategy check before I see it',pt:'Checagem de estratégia antes de mim'},
+        {en:'social-qa checks the whole calendar against the strategy and fixes problems in place, so what reaches me is the final version.',pt:'O social-qa confere o calendário inteiro contra a estratégia e corrige no lugar, para chegar a mim só a versão final.'},
+        ['social-qa'],[{en:'Interactive calendar',pt:'Calendário interativo'}]),
+      S('me',{en:'I approve the calendar',pt:'Aprovo o calendário'},{en:'Piece by piece',pt:'Peça por peça'},
+        {en:'I go through the month in a grid, one piece at a time: approve, adjust or remove.',pt:'Passo pelo mês numa grade, uma peça por vez: aprovo, ajusto ou tiro.'},
+        [ME],[{en:'Interactive calendar',pt:'Calendário interativo'}]),
+      S('agent',{en:'Cards',pt:'Cards'},{en:'One per piece, plus an art card',pt:'Um por peça, mais o card de arte'},
+        {en:'The project manager opens a card for each piece and an art card on the design board, each naming the agent that owns it.',pt:'A gerente de projeto abre um card por peça e um card de arte na board de design, cada um com o agente dono.'},
+        ['project-manager'],['Shortcut']),
+      S('agent',{en:'Art and video, one day early',pt:'Arte e vídeo, um dia antes'},{en:'Designer and video director agents',pt:'Agentes de design e de vídeo'},
+        {en:'The designer agent reads the rejected art first, then makes the new art from the brand’s own visual references and records the prompt on the card. For video, the director agent writes the script and storyboard and quotes the render, which runs only with my OK.',pt:'O agente de design lê primeiro as artes recusadas, depois faz a arte nova a partir das referências visuais da própria marca e registra o prompt no card. Para vídeo, o agente diretor escreve roteiro e storyboard e orça o render, que só roda com o meu ok.'},
+        ['social-media-designer','social-video-director'],[{en:'Image and video AI',pt:'IA de imagem e vídeo'},'Shortcut',LOG]),
+      S('me',{en:'My approval',pt:'Minha aprovação'},{en:'Art and caption, one click',pt:'Arte e legenda, um clique'},
+        {en:'Each piece shows up in my panel with its art and caption. Nothing is posted without my click.',pt:'Cada peça aparece no meu painel com arte e legenda. Nada é postado sem o meu clique.'},
+        [ME],[PANEL],{gate:true,back:5,via:7}),
+      LEARN(5),
+      S('agent',{en:'Post',pt:'Posta'},{en:'On the scheduled day',pt:'No dia marcado'},
+        {en:'On the day, the publisher posts to Facebook, Instagram and LinkedIn, shares the live links in the team’s social channel, marks the planner green and sends me the links.',pt:'No dia, o publicador posta no Facebook, Instagram e LinkedIn, manda os links no ar no canal de social do time, pinta o planner de verde e me manda os links.'},
+        ['social-publisher'],['Buffer','Facebook','Instagram','LinkedIn','Slack']),
+      S('routine',{en:'Results',pt:'Resultado'},{en:'Read twice a day',pt:'Lido duas vezes por dia'},
+        {en:'Rooftop reads every post’s results twice a day and writes next month’s brief from what worked, pain first, then the solution.',pt:'O Rooftop lê o resultado de cada post duas vezes por dia e escreve o brief do mês seguinte a partir do que funcionou, dor primeiro, depois a solução.'},
+        [RT],['Rooftop','Buffer','Meta','GA4'])
+    ]},
+    paid:{cycle:1,cycleNote:{en:'The daily watch carries on with the new setting.',pt:'A vigilância diária segue com a configuração nova.'},steps:[
+      S('me',{en:'A rule before any spend',pt:'Regra antes de gastar'},{en:'Ceiling and stop rule per campaign',pt:'Teto e régua de parada por campanha'},
+        {en:'Every campaign enters one portfolio file with its spending ceiling and a stop rule I write before launch. Spend is requested from finance before it happens.',pt:'Toda campanha entra num arquivo único de carteira com o teto de gasto e uma régua de parada que eu escrevo antes de lançar. O gasto é pedido ao financeiro antes de acontecer.'},
+        [ME,'paid-media-analyst'],[{en:'Portfolio file',pt:'Arquivo da carteira'}]),
+      S('routine',{en:'Daily watch',pt:'Vigilância diária'},{en:'Tuesday to Friday',pt:'Terça a sexta'},
+        {en:'Every weekday morning a routine reads spend, rules and anomalies on every live campaign. It stays silent unless something crosses a line; then I get a message with the reasons.',pt:'Toda manhã de dia útil uma rotina lê gasto, réguas e anomalias de toda campanha no ar. Fica em silêncio até algo cruzar uma linha; aí eu recebo uma mensagem com os motivos.'},
+        [RT,'paid-media-analyst'],['Google Ads','Shopify App Store Ads']),
+      S('routine',{en:'Weekly read',pt:'Leitura semanal'},{en:'Mondays: search terms, quality',pt:'Segunda: termos de busca, qualidade'},
+        {en:'Every Monday: the closed week per campaign against its rule, a cycle on search terms and Quality Score, installs and paying stores read in the Shopify Partner Dashboard, and a verdict per test, sent to me as a card and decision items.',pt:'Toda segunda: a semana fechada de cada campanha contra a régua, um ciclo de termos de busca e índice de qualidade, installs e lojas pagantes lidos no Shopify Partner Dashboard e um veredito por teste, que chega a mim como card e itens de decisão.'},
+        [RT,'paid-media-analyst'],['Google Ads','Shopify Partner']),
+      S('routine',{en:'Monthly review',pt:'Revisão mensal'},{en:'Budget, measurement, scoreboard',pt:'Verba, medição, placar'},
+        {en:'On the 28th the demand strategist and the paid agent read the month test by test and the acquisition cost per app, and propose where next month’s money goes. The same review checks that measurement still works and scores each account from 0 to 100.',pt:'No dia 28 o estrategista de demanda e o agente de paid leem o mês teste a teste e o custo de aquisição por app, e propõem para onde vai o dinheiro do mês seguinte. A mesma revisão confere se a medição ainda funciona e dá um placar de 0 a 100 para cada conta.'},
+        [RT,'demand-strategist','paid-media-analyst','tracking-specialist'],['GA4','Google Tag Manager','Shopify Partner']),
+      S('agent',{en:'Diagnosis',pt:'Diagnóstico'},{en:'The reason, the options, the cost',pt:'O motivo, as opções, o custo'},
+        {en:'When a rule breaks, the paid agent writes down why and lays out the options (pause, change the goal or keep), with what each costs. Every number is checked again at its source.',pt:'Quando uma régua estoura, o agente de paid escreve o porquê e monta as opções (pausar, mudar o objetivo ou manter), com o custo de cada uma. Todo número é conferido de novo na fonte.'},
+        ['paid-media-analyst','data-analyst'],['Google Ads','Shopify Partner']),
+      S('me',{en:'My review',pt:'Minha revisão'},{en:'Nothing changes without my OK',pt:'Nada muda sem o meu ok'},
+        {en:'I review the reasons and the options and approve one. No campaign is turned on, paused or given a budget before that. New ads go through the same review, and they need Good ad strength at least.',pt:'Eu reviso os motivos e as opções e aprovo uma. Nenhuma campanha é ligada, pausada ou ganha verba antes disso. Anúncio novo passa pela mesma revisão e precisa ter no mínimo qualidade Boa.'},
+        [ME],[PANEL,'Slack'],{gate:true,back:4}),
+      S('agent',{en:'The agent applies it',pt:'O agente aplica'},{en:'In the ad account, then confirms',pt:'Na conta de anúncios, e confirma'},
+        {en:'After my OK, the agent makes exactly the approved change in the ad account and checks that it took effect.',pt:'Depois do meu ok, o agente faz exatamente a mudança aprovada na conta de anúncios e confere que ela entrou.'},
+        ['paid-media-analyst'],['Google Ads','Shopify App Store Ads']),
+      S('agent',{en:'Log and watch',pt:'Registra e acompanha'},{en:'Back into the portfolio file',pt:'De volta ao arquivo da carteira'},
+        {en:'The agent records the decision and its reason in the portfolio file, so the next read compares against it.',pt:'O agente registra a decisão e o motivo no arquivo da carteira, para a próxima leitura comparar com ela.'},
+        ['paid-media-analyst'],[{en:'Portfolio file',pt:'Arquivo da carteira'}])
+    ]},
+    seo:{cycle:0,cycleNote:{en:'Next Friday the read starts again.',pt:'Na sexta seguinte a leitura recomeça.'},steps:[
+      S('routine',{en:'Friday analysis',pt:'Análise de sexta'},{en:'3 brands, 6 properties',pt:'3 marcas, 6 propriedades'},
+        {en:'Every Friday two agents work in parallel across the three brands, each with its website and its Shopify App Store listing: search data from Search Console and Ahrefs, traffic from GA4. Every brand gets the same depth.',pt:'Toda sexta dois agentes trabalham em paralelo nas três marcas, cada uma com o site e o listing na Shopify App Store: dados de busca do Search Console e do Ahrefs, tráfego do GA4. Toda marca recebe a mesma profundidade.'},
+        [RT,'seo-analyst','data-analyst'],['Search Console','Ahrefs','GA4']),
+      S('agent',{en:'Measurement check',pt:'Checagem de medição'},{en:'Search clicks vs analytics',pt:'Cliques de busca × analytics'},
+        {en:'Each week the blog’s clicks in Search Console are compared with its sessions in GA4. If GA4 shows less than half for two weeks running, it leads the report and becomes a card, because a number that doesn’t move is a tracking bug until proven otherwise.',pt:'Toda semana os cliques do blog no Search Console são comparados com as sessões no GA4. Se o GA4 mostra menos da metade por duas semanas seguidas, isso abre o relatório e vira card, porque número que não se mexe é defeito de medição até prova em contrário.'},
+        ['data-analyst','tracking-specialist'],['Search Console','GA4']),
+      S('agent',{en:'Opportunities',pt:'Oportunidades'},{en:'Quick wins and striking distance',pt:'Ganhos rápidos e quase no top 10'},
+        {en:'The SEO agent compares weekdays with weekdays, lists quick wins, checks indexing and updates the backlog. Every two weeks it picks pages just outside the top 10 and drafts their refresh, which then follows the blog flow.',pt:'O agente de SEO compara dia útil com dia útil, lista ganhos rápidos, confere a indexação e atualiza o backlog. A cada duas semanas escolhe páginas logo fora do top 10 e rascunha a atualização, que segue o fluxo de blog.'},
+        ['seo-analyst'],['Search Console','Ahrefs']),
+      S('agent',{en:'Technical health',pt:'Saúde técnica'},{en:'Indexing, sitemaps, redirects',pt:'Indexação, sitemap, redirects'},
+        {en:'Every new URL is checked in Search Console the next working day. Sitemaps and redirects are watched after each migration, and anything broken goes to the agent that owns it.',pt:'Toda URL nova é conferida no Search Console no dia útil seguinte. Sitemap e redirects são acompanhados depois de cada migração, e o que quebra vai para o agente dono.'},
+        ['seo-analyst','web-ops'],['Search Console']),
+      S('agent',{en:'AI answers',pt:'Respostas de IA'},{en:'Are we cited by AI search?',pt:'Somos citados pela busca com IA?'},
+        {en:'The SEO agent counts how often AI answers (ChatGPT, Google AI Overviews, Perplexity and others) cite each brand’s site, next to the main competitors.',pt:'O agente de SEO conta quantas vezes respostas de IA (ChatGPT, Google AI Overviews, Perplexity e outras) citam o site de cada marca, ao lado dos principais concorrentes.'},
+        ['seo-analyst'],['Ahrefs']),
+      S('agent',{en:'One-page report',pt:'Relatório de uma página'},{en:'One section per brand',pt:'Uma seção por marca'},
+        {en:'The findings become a one-page report with a section per brand, site and listing together, sent to me. Small housekeeping stays one line in the summary; it never turns into a card on its own.',pt:'Os achados viram um relatório de uma página com uma seção por marca, site e listing juntos, que chega para mim. Ajuste miúdo fica numa linha do resumo; nunca vira card sozinho.'},
+        ['seo-analyst'],[{en:'One-pager',pt:'One-pager'},'Slack']),
+      S('me',{en:'My decisions',pt:'Minhas decisões'},{en:'Only what needs a choice',pt:'Só o que pede escolha'},
+        {en:'What needs a choice reaches my queue with the work done, one recommendation, the alternatives and what happens if I don’t decide.',pt:'O que pede escolha chega na minha fila com o trabalho feito, uma recomendação, as alternativas e o que acontece se eu não decidir.'},
+        [ME],[{en:'Decision queue',pt:'Fila de decisão'}],{gate:true}),
+      S('routine',{en:'Monthly balance',pt:'Balanço mensal'},{en:'What the blogs learned',pt:'O que os blogs aprenderam'},
+        {en:'At month end a balance of each blog’s progress and lessons, with quarterly, half-year and yearly cuts when those close. It feeds the next blog calendar.',pt:'No fim do mês, um balanço da evolução e do aprendizado de cada blog, com recorte trimestral, semestral e anual quando a data fecha. Ele alimenta o próximo calendário de blog.'},
+        [RT,'seo-analyst'],['Search Console','GA4','Shortcut'])
+    ]},
+    news:{cycle:0,cycleNote:{en:'Fifteen days later, the next edition.',pt:'Quinze dias depois, a próxima edição.'},steps:[
+      S('agent',{en:'Plan, a week ahead',pt:'Pauta, uma semana antes'},{en:'One edition per brand, every 15 days',pt:'Uma edição por marca, a cada 15 dias'},
+        {en:'Each newsletter starts a week before it goes out. Each brand gets its own edition every 15 days: most of it about that brand, a personal opening note and a short block for the group’s other apps.',pt:'Cada newsletter começa uma semana antes do envio. Cada marca tem a própria edição a cada 15 dias: a maior parte sobre ela, uma nota pessoal de abertura e um bloco curto para os outros apps do grupo.'},
+        [{en:'news agent',pt:'agente da News'}],[{en:'Newsletter template',pt:'Template da news'}]),
+      S('agent',{en:'Copy and art',pt:'Copy e arte'},{en:'Pain plus gain in every title',pt:'Dor e ganho em todo título'},
+        {en:'Every block title says the pain and the gain in plain words, and the proof next to it tells the same story. A poll gives each option its own tracked link.',pt:'Todo título de bloco diz a dor e o ganho em palavras simples, e a prova ao lado conta a mesma história. A enquete dá a cada opção um link próprio rastreado.'},
+        [{en:'news agent',pt:'agente da News'},'social-media-designer'],[{en:'/copy skill',pt:'skill /copy'},{en:'Image AI',pt:'IA de imagem'}]),
+      S('agent',{en:'Email-safe HTML',pt:'HTML seguro para e-mail'},{en:'Built once, not fixed later',pt:'Feito certo, sem conserto depois'},
+        {en:'The HTML is built to survive inboxes: images hosted on a CDN and flattened on their background, light mode only, inline mobile padding, the unsubscribe variable and UTMs on every link.',pt:'O HTML é feito para sobreviver às caixas de entrada: imagens hospedadas em CDN e achatadas no fundo, só modo claro, padding de celular inline, a variável de descadastro e UTM em todo link.'},
+        [{en:'news agent',pt:'agente da News'}],['Webflow CDN','HTML']),
+      S('agent',{en:'Pre-send QA',pt:'QA antes do envio'},{en:'A fixed checklist',pt:'Uma lista fixa'},
+        {en:'A fixed pre-send checklist from the newsletter skill: links, images, subject line and date counts, dark-mode and mobile previews.',pt:'Uma lista fixa de checagem da skill da newsletter: links, imagens, assunto e contagem de dias, prévias em modo escuro e no celular.'},
+        [{en:'news agent',pt:'agente da News'}],[{en:'newsletter skill',pt:'skill da newsletter'}]),
+      S('me',{en:'My approval',pt:'Minha aprovação'},{en:'The full edition, one page',pt:'A edição inteira, numa página'},
+        {en:'The whole edition reaches me as one page I can read on my phone. I approve or ask for changes.',pt:'A edição inteira chega para mim numa página que dá para ler no celular. Eu aprovo ou peço ajuste.'},
+        [ME],[PANEL],{gate:true,back:1}),
+      S('agent',{en:'Built in Intercom',pt:'Montada no Intercom'},{en:'Test sent only to me',pt:'Teste só para mim'},
+        {en:'The email specialist duplicates the brand’s previous campaign, renames it, swaps in the new HTML, sets the stop date and sends the test only to me.',pt:'O especialista em e-mail duplica a campanha anterior da marca, troca o nome, coloca o HTML novo, define a data de parada e manda o teste só para mim.'},
+        [{en:'email specialist',pt:'especialista em e-mail'}],['Intercom']),
+      S('me',{en:'I check the test',pt:'Confiro o teste'},{en:'Then it goes live',pt:'Depois vai ao ar'},
+        {en:'I check the test in my own inbox and switch the campaign on.',pt:'Eu confiro o teste na minha caixa de entrada e ligo a campanha.'},
+        [ME],['Intercom','Gmail']),
+      S('routine',{en:'Results',pt:'Resultado'},{en:'Clicks and poll votes',pt:'Cliques e votos'},
+        {en:'Clicks and poll votes are counted in Intercom, with bot clicks filtered out, and the answers shape the next edition.',pt:'Cliques e votos da enquete são contados no Intercom, sem os cliques de robô, e as respostas moldam a próxima edição.'},
+        [{en:'news agent',pt:'agente da News'}],['Intercom'])
+    ]},
+    site:{cycle:0,cycleNote:{en:'Search data on the new page feeds the next request.',pt:'Os dados de busca da página nova alimentam o próximo pedido.'},steps:[
+      S('agent',{en:'Request',pt:'Pedido'},{en:'A new page or something broken',pt:'Página nova ou algo quebrado'},
+        {en:'It starts as a card: a new page, a redirect, a slug change, or something that broke. Cards for the dev team say what we need and how to check it, never how to build it.',pt:'Começa como card: uma página nova, um redirect, uma troca de endereço ou algo que quebrou. Card para o time de dev diz o que precisamos e como conferir, nunca como construir.'},
+        ['project-manager','web-ops'],['Shortcut']),
+      S('agent',{en:'Research and blueprint',pt:'Pesquisa e blueprint'},{en:'For new pages',pt:'Para páginas novas'},
+        {en:'For a new page, the leading sites in the category are benchmarked and turned into a section-by-section blueprint, then the copy is written with the /copy skill.',pt:'Para uma página nova, os principais sites da categoria viram benchmark e depois um blueprint seção por seção; em seguida a copy é escrita com a skill /copy.'},
+        ['demand-strategist','content-producer'],[{en:'/copy skill',pt:'skill /copy'}]),
+      S('me',{en:'I approve the prototype',pt:'Aprovo o protótipo'},{en:'A full page, EN and PT',pt:'Página inteira, EN e PT'},
+        {en:'I review the page as a working prototype in English and Portuguese, and ask for changes until it is right.',pt:'Eu reviso a página como protótipo funcionando, em inglês e português, e peço ajuste até ficar certa.'},
+        [ME],[PANEL],{gate:true,back:1}),
+      S('agent',{en:'Build in staging',pt:'Monta em staging'},{en:'Webflow or the Next.js repo',pt:'Webflow ou o repo Next.js'},
+        {en:'The web-ops agent builds it where it will live: a Webflow page duplicated from the site’s own template and published only to staging, or a branch and pull request in the Next.js repo following the dev team’s page guide, with a passing build and desktop and mobile screenshots.',pt:'O agente web-ops monta onde a página vai viver: uma página no Webflow duplicada do template do próprio site e publicada só em staging, ou uma branch e um pull request no repo Next.js seguindo o guia de páginas do time de dev, com build passando e prints de desktop e celular.'},
+        ['web-ops'],['Webflow','GitHub','Next.js']),
+      S('agent',{en:'Tracking built in',pt:'Rastreio embutido'},{en:'Every section has an id',pt:'Toda seção tem id'},
+        {en:'Every section gets an id, so the tag manager tracks each CTA click on its own, and the tracking agent proves the events arrive before launch.',pt:'Toda seção ganha um id, para o gerenciador de tags rastrear cada clique de CTA sozinho, e o agente de tracking prova que os eventos chegam antes do lançamento.'},
+        ['tracking-specialist'],['Google Tag Manager','GA4']),
+      S('agent',{en:'Ready to the last click',pt:'Pronto até o último clique'},{en:'Backup and a list of what goes live',pt:'Backup e lista do que sobe'},
+        {en:'Before anything goes live: a backup of the current state, the list of everything that will go live with it, and the checks to run after.',pt:'Antes de qualquer coisa ir ao ar: backup do estado atual, a lista de tudo o que sobe junto e as checagens para rodar depois.'},
+        ['web-ops'],['Webflow','GitHub']),
+      S('me',{en:'My OK to go live',pt:'Meu ok para ir ao ar'},{en:'Publishing, redirects, merges',pt:'Publicar, redirect, merge'},
+        {en:'Publishing a page, a live redirect or a merge waits for my OK. Pull requests are reviewed and merged by the dev team.',pt:'Publicar página, redirect no ar ou merge esperam o meu ok. Pull request é revisado e mergeado pelo time de dev.'},
+        [ME],[PANEL],{gate:true,back:3}),
+      S('agent',{en:'Live and checked',pt:'No ar e conferido'},{en:'Status codes and redirects',pt:'Status e redirects'},
+        {en:'After launch the agent checks the live page returns 200, every old URL reaches its new home in one redirect, and the sitemap is right. Then Google is asked to index the page.',pt:'Depois do lançamento o agente confere que a página no ar responde 200, que toda URL antiga chega ao destino novo em um redirect só e que o sitemap está certo. Depois pede ao Google para indexar a página.'},
+        ['web-ops','seo-analyst'],['Search Console','Webflow'])
+    ]},
+    ops:{cycle:0,cycleNote:{en:'New meetings and findings start the next round.',pt:'Novas reuniões e achados começam a próxima rodada.'},steps:[
+      S('routine',{en:'Inputs',pt:'Entradas'},{en:'Meetings, findings, requests',pt:'Reuniões, achados, pedidos'},
+        {en:'Every hour a routine reads my meeting notes and transcripts. Findings from the analysts arrive too, along with a traffic panel for the three brands that refreshes every day.',pt:'De hora em hora uma rotina lê as atas e as transcrições das minhas reuniões. Chegam também os achados dos analistas e um painel de tráfego das três marcas que se atualiza todo dia.'},
+        [RT,'data-analyst'],['Google Drive','GA4','Search Console','Slack']),
+      S('routine',{en:'Proposals in my queue',pt:'Propostas na minha fila'},{en:'Create or don’t create',pt:'Criar ou não criar'},
+        {en:'Each meeting becomes one item in my decision queue, with one line per proposed card and two buttons: create or don’t. The queue holds at most five open items, so it stays readable.',pt:'Cada reunião vira um item na minha fila de decisão, com uma linha por card proposto e dois botões: criar ou não criar. A fila segura no máximo cinco itens abertos, para continuar legível.'},
+        [RT],[{en:'Decision queue',pt:'Fila de decisão'}]),
+      S('me',{en:'I choose',pt:'Eu escolho'},{en:'Only what I pick becomes work',pt:'Só vira trabalho o que eu escolho'},
+        {en:'Only what I pick becomes work. If I leave a question in the queue, the answer comes back in minutes, not the next day.',pt:'Só vira trabalho o que eu escolho. Se eu deixo uma pergunta na fila, a resposta volta em minutos, não no dia seguinte.'},
+        [ME],[{en:'Decision queue',pt:'Fila de decisão'}],{gate:true}),
+      S('agent',{en:'The PM opens the card',pt:'A PM abre o card'},{en:'Requirement and definition of done',pt:'Requisito e critério de pronto'},
+        {en:'The project manager writes the card in English: number and name, the requirement, what counts as done, and the line naming the agent that owns it.',pt:'A gerente de projeto escreve o card em inglês: número e nome, o requisito, o que conta como pronto e a linha com o agente dono.'},
+        ['project-manager'],['Shortcut']),
+      S('agent',{en:'The agent starts',pt:'O agente começa'},{en:'In the same run',pt:'Na mesma rodada'},
+        {en:'Opening the card dispatches its agent in the same run. If no agent fits, the card waits and I get asked which one.',pt:'Abrir o card já despacha o agente dele na mesma rodada. Se nenhum agente serve, o card espera e eu sou perguntado.'},
+        ['project-manager',OWNER],['Shortcut']),
+      S('routine',{en:'Daily round',pt:'Rodada diária'},{en:'Weekdays at 8:00',pt:'Dias úteis às 8h'},
+        {en:'Every weekday at 8:00 the agency wakes up on its own: it carries out what I approved the day before, runs the analysts and refills the queue. Mondays plan the sprint; Thursdays chase blocked cards.',pt:'Todo dia útil às 8h a agência acorda sozinha: executa o que eu aprovei na véspera, roda os analistas e enche a fila de novo. Segunda planeja o sprint; quinta cobra os cards travados.'},
+        [RT,'project-manager'],['Shortcut','Slack']),
+      S('routine',{en:'My standup, drafted',pt:'Meu standup, rascunhado'},{en:'Weekdays at 8:30',pt:'Dias úteis às 8h30'},
+        {en:'At 8:30 a routine reviews what I and the agents did the day before and what today needs. It checks every open item at its source before listing it, so I’m never handed work I already did, and sends me the team standup update ready to review and paste.',pt:'Às 8h30 uma rotina revisa o que eu e os agentes fizemos no dia anterior e o que o dia pede. Confere cada pendência na fonte antes de listar, para nunca me trazer algo que eu já fiz, e me manda o update do standup do time pronto para revisar e colar.'},
+        [RT],['Shortcut','Slack',PANEL]),
+      S('agent',{en:'It breaks, the owner fixes it',pt:'Quebrou, o dono conserta'},{en:'Only what needs my hand comes back',pt:'Só volta o que precisa da minha mão'},
+        {en:'When something breaks, the owning agent diagnoses it, fixes it within its limits and logs it on the card. Only what needs my hand (publishing, a redirect, spend) comes back to me, ready as a one-line step.',pt:'Quando algo quebra, o agente dono diagnostica, conserta dentro dos limites dele e registra no card. Só volta para mim o que precisa da minha mão (publicar, redirect, gasto), pronto como um passo de uma linha.'},
+        [OWNER],['Shortcut']),
+      S('agent',{en:'Done, with proof',pt:'Pronto, com prova'},{en:'Checked by the agent itself',pt:'Conferido pelo próprio agente'},
+        {en:'A card moves to Done only with proof the agent checked itself, such as the live page.',pt:'Um card só vai para Done com prova que o próprio agente conferiu, como a página no ar.'},
+        ['project-manager'],['Shortcut']),
+      S('routine',{en:'Monthly maintenance',pt:'Manutenção mensal'},{en:'The method reviews itself',pt:'O método revisa a si mesmo'},
+        {en:'Once a month a routine audits the method: copies of a rule that contradict each other, skills nobody used, stale account data, and rejection reasons that repeat. It fixes what is clearly broken and brings me the rest as proposals.',pt:'Uma vez por mês uma rotina audita o método: cópias de regra que se contradizem, skills que ninguém usou, dados de conta vencidos e motivos de recusa que se repetem. Conserta o que está claramente quebrado e me traz o resto como proposta.'},
+        [RT],[{en:'Rule files',pt:'Arquivos de regras'},LOG])
+    ]}
+  };
+
+  var IC={routine:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',agent:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9.5 13.5h.01M14.5 13.5h.01"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',branch:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>'};
+  function icon(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>'}
+  var rail=sec.querySelector('.sys-rail'), token=sec.querySelector('.token'), loop=sec.querySelector('.loop');
+  var detail=sec.querySelector('.sys-detail'), stage=sec.querySelector('.sys-stage');
+  var playBtn=sec.querySelector('.play'), playLbl=playBtn.querySelector('.pl'), playIc=playBtn.querySelector('path');
+  var mq=window.matchMedia('(max-width:860px)');
+  var track='seo', cur=0, timer=null, playing=false, gateTimer=null, nodes=[];
+  function L(){return root.getAttribute('data-lang')==='pt'?'pt':'en'}
+  function tx(v){return typeof v==='string'?v:v[L()]}
+  function steps(){return TRACKS[track].steps}
+
+  function build(){
+    nodes.forEach(function(n){n.remove()}); nodes=[];
+    steps().forEach(function(st,i){
+      var b=document.createElement('button');
+      b.type='button'; b.className='node '+st.kind+(st.gate?' gate':'');
+      b.innerHTML='<span class="n">'+(i+1)+'</span><span class="tt"><span class="t"></span><span class="s"></span></span>'+
+        '<span class="kind">'+(st.gate?'<span class="lock" aria-hidden="true"><svg viewBox="0 0 24 24"><g class="shut"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g><path class="ok" d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>':icon(st.kind))+'<span class="kl"></span></span><span class="bar" aria-hidden="true"></span>';
+      if(!reduce){b.classList.add('enter');b.style.animationDelay=(i*45)+'ms';b.addEventListener('animationend',function(e){if(e.animationName==='nodein'){b.classList.remove('enter');b.style.animationDelay=''}})}
+      b.addEventListener('click',function(){stop();go(i)});
+      rail.appendChild(b); nodes.push(b);
+    });
+  }
+
+  function place(){
+    var n=nodes[cur]; if(!n) return;
+    if(mq.matches){ n.after(detail) } else if(detail.parentNode!==stage){ stage.appendChild(detail) }
+    var tr=sec.querySelector('.sys-track');
+    var x=tr.offsetLeft+tr.offsetWidth/2-token.offsetWidth/2, y=n.offsetTop+n.offsetHeight/2-token.offsetHeight/2;
+    var tf='translate('+Math.round(x)+'px,'+Math.round(y)+'px)';
+    if(token.style.transform!==tf){token.classList.add('moving');clearTimeout(token._t);token._t=setTimeout(function(){token.classList.remove('moving')},800)}
+    token.style.transform=tf;
+    var st=steps()[cur], T=TRACKS[track], from=null;
+    if((st.gate||st.branch)&&st.back!=null) from=nodes[st.back];
+    else if(cur===nodes.length-1) from=nodes[T.cycle];
+    if(from){var a=from.offsetTop+from.offsetHeight/2, b=n.offsetTop+n.offsetHeight/2; loop.style.top=a+'px'; loop.style.height=(b-a)+'px'; loop.classList.add('show')}
+    else loop.classList.remove('show');
+  }
+
+  function render(){
+    var l=L(), u=UI[l], list=steps(), st=list[cur], T=TRACKS[track];
+    nodes.forEach(function(n,i){
+      var s=list[i];
+      n.querySelector('.t').textContent=tx(s.t);
+      n.querySelector('.s').textContent=tx(s.s);
+      n.querySelector('.kl').textContent=tx(KIND[s.kind]);
+      n.classList.toggle('on',i===cur);
+      n.classList.toggle('done',i<cur&&!s.branch);
+      n.classList.toggle('hint',!!(s.branch&&st.gate&&st.via===i));
+      if(s.gate&&i!==cur){n.classList.remove('waiting');n.classList.toggle('passed',i<cur)}
+      n.setAttribute('aria-current',i===cur?'step':'false');
+      if(i!==cur) n.classList.remove('run');
+    });
+    detail.classList.remove('sys-fade'); void detail.offsetWidth; detail.classList.add('sys-fade');
+    var g=nodes[cur];
+    function pad(v){return (v<10?'0':'')+v}
+    sec.querySelector('.count').innerHTML=pad(cur+1)+'<small> / '+pad(list.length)+'</small>';
+    sec.querySelector('.step-k').textContent=tx(KIND[st.kind])+(st.gate?' · '+(g.classList.contains('passed')?u.approved:u.waiting):'');
+    sec.querySelector('.prog i').style.width=((cur+1)/list.length*100)+'%';
+    if(!playing) g.classList.remove('run');
+    else if(!g.classList.contains('run')){g.style.setProperty('--dwell',delay()+'ms'); void g.offsetWidth; g.classList.add('run')}
+    sec.querySelector('.step-t').textContent=tx(st.t);
+    sec.querySelector('.step-p').textContent=tx(st.p);
+    var ret=sec.querySelector('.ret'), last=(cur===list.length-1);
+    if(st.gate&&st.via!=null){ret.textContent='↩ '+u.via+' '+(st.via+1)+' '+u.via2+' '+(st.back+1)+'.';ret.classList.add('show')}
+    else if(st.gate&&st.back!=null){ret.textContent='↩ '+u.back+' '+(st.back+1)+'.';ret.classList.add('show')}
+    else if(st.branch){ret.textContent='↩ '+u.bback+' '+(st.back+1)+', '+u.bnote+'.';ret.classList.add('show')}
+    else if(last){ret.textContent='↻ '+tx(T.cycleNote)+' '+u.cycle+' '+(T.cycle+1)+'.';ret.classList.add('show')}
+    else ret.classList.remove('show');
+    sec.querySelector('.who-k').textContent=u.who;
+    sec.querySelector('.tools-k').textContent=u.tools;
+    sec.querySelector('.chips.who').innerHTML=st.who.map(function(w){var c=w===ME?' class="me"':(w===RT?' class="rt"':'');return '<span'+c+'>'+tx(w)+'</span>'}).join('');
+    sec.querySelector('.tools-c').innerHTML=st.tools.map(function(t){return '<span>'+tx(t)+'</span>'}).join('');
+    playLbl.textContent=playing?u.pause:(last?u.again:u.play);
+    playIc.setAttribute('d',playing?'M3 2h4v12H3zM9 2h4v12H9z':'M4 2v12l10-6z');
+    playBtn.setAttribute('aria-pressed',playing?'true':'false');
+    sec.querySelectorAll('.sys-tracks button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.track===track?'true':'false')});
+    place();
+  }
+
+  function go(i){
+    clearTimeout(gateTimer);
+    var n=steps().length; cur=(i+n)%n;
+    var st=steps()[cur], g=nodes[cur];
+    if(st.gate){
+      g.classList.remove('passed'); g.classList.add('waiting');
+      gateTimer=setTimeout(function(){g.classList.remove('waiting');g.classList.add('passed');render()},reduce?0:2200);
+    }
+    render();
+  }
+  function delay(){return steps()[cur].gate?4800:3800}
+  function tick(){
+    var n=steps().length;
+    var nx=cur===n-1?TRACKS[track].cycle:cur+1; if(steps()[nx].branch) nx=nx+1;
+    go(nx);
+    timer=setTimeout(tick,delay());
+  }
+  function start(){ if(playing) return; playing=true; if(cur===steps().length-1) go(0); else render(); timer=setTimeout(tick,delay()); }
+  function stop(){ playing=false; clearTimeout(timer); render(); }
+
+  playBtn.addEventListener('click',function(){playing?stop():start()});
+  sec.querySelector('.prev').addEventListener('click',function(){stop();go(cur-1)});
+  sec.querySelector('.next').addEventListener('click',function(){stop();go(cur+1)});
+  sec.querySelectorAll('.sys-tracks button').forEach(function(b){b.addEventListener('click',function(){
+    var was=playing; stop(); track=b.dataset.track; build(); go(0); if(was) start();
+  })});
+  new MutationObserver(render).observe(root,{attributes:true,attributeFilter:['data-lang']});
+  window.addEventListener('resize',place);
+  if(mq.addEventListener) mq.addEventListener('change',place);
+  document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){requestAnimationFrame(place)})});
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(place);
+
+  sec.querySelectorAll('.sys-tracks button').forEach(function(b){var c=document.createElement('span');c.className='c';c.textContent=TRACKS[b.dataset.track].steps.length;b.appendChild(c)});
+  build(); go(0);
+  if(!reduce && 'IntersectionObserver' in window){
+    var auto=true;
+    new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting && auto){auto=false;start()}
+      else if(!e.isIntersecting && playing){stop();auto=true}
+    })},{threshold:.25}).observe(stage);
+    stage.addEventListener('click',function(){auto=false});
+    sec.querySelector('.sys-bar').addEventListener('click',function(){auto=false});
+  }
 })();
 </script>
 
